@@ -2,7 +2,7 @@
 
 ## 掛載與權限
 
-修改本機 `.env` 後可用 `docker compose config --quiet` 檢查語法，再執行 `./start.sh`。附加設定範例請見 [README](../README.md#選用服務)。
+修改本機 `.env` 後可用 `docker compose config --quiet` 檢查語法，再執行 `./start.sh`。附加設定範例請見 [README](../README_TW.md#選用服務)。
 
 - 應用以 neuralforge 帳號執行。預設 UID、GID 為 1000。若沿用既有 `var/`，以 `stat -c '%u %g' var` 查詢擁有者，填入 APP_UID、APP_GID 後重建。避免同時從主機與容器開啟同一套 PostgreSQL。線上管理請使用 `docker compose exec --user neuralforge web`。
 - **交換目錄** 新部署建議讓 6003 的 `/workspace/work` 對應 `model_webui/var/exchange/forge/`，並讓 8000 的 `/outputs` 對應 `model_webui/var/exchange/heretic/outputs/`。6003 需先備妥 models、datasets、outputs。既有主機沿用 FORGE_WORK 與 HERETIC_ROOT 指定的外部服務掛載。只有提交相關工作時，才在那些服務的工作目錄交換檔案。請勿直接切換執行中的訓練服務掛載。

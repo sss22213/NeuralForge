@@ -1,31 +1,31 @@
 # <img src="ui/src/neuralforge.svg" width="36" alt=""> NeuralForge
 
-**繁體中文** · [English](README.en.md)
+**English** · [繁體中文](README_TW.md)
 
-NeuralForge 是自架的 AI 模型託管平台。你可以直接索引本機或 NAS 上的模型，管理版本與授權，並決定哪些版本開放下載。接上外部運算服務後，還能從同一個底模啟動 LoRA 微調、合併權重、評測，再匯入 Ollama 試聊。
+NeuralForge is a self-hosted AI model hub. Index models on local disks or a NAS, manage versions and licenses, and choose which releases to publish. Connect external compute services to fine-tune a LoRA adapter, merge it with its base, evaluate the result and try it in Ollama.
 
-**只想管理模型？** 完成快速啟動即可。基本部署不需要 GPU，也不會下載範例模型。若已有模型目錄，直接建立索引即可保留原檔位置。
+**Only need model hosting?** Start with the default Compose setup. It runs without a GPU and ships with no sample models. If you already have a model directory, index it in place to avoid copying the weights.
 
-[依賴從哪裡取得](#依賴從哪裡取得) · [快速啟動](#快速啟動) · [功能與操作](#功能與操作) · [訓練與生成](#訓練與生成) · [選用服務](#選用服務) · [相依套件](#相依套件) · [維運與除錯](#維運與除錯) · [開發與測試](#開發與測試)
+[Where to get the dependencies](#where-to-get-the-dependencies) · [Quick start](#quick-start) · [Features](#features) · [Training and generation](#training-and-generation) · [Optional services](#optional-services) · [Dependencies](#dependencies) · [Operations and troubleshooting](#operations-and-troubleshooting) · [Development and testing](#development-and-testing)
 
-## 依賴從哪裡取得
+## Where to get the dependencies
 
-| 要使用的功能 | 取得位置 | 安裝方式 |
+| Capability | Source | How to install |
 | --- | --- | --- |
-| 模型託管、探索與掃描 · 8090 | [sss22213/NeuralForge](https://github.com/sss22213/NeuralForge) | 主機安裝 [Git](https://git-scm.com/install/linux)、[Docker Engine](https://docs.docker.com/engine/install/) 和 [Compose 外掛](https://docs.docker.com/compose/install/linux/)，再依下方步驟啟動 |
-| 模型處理、合併、評測與轉換 · 8000 | [sss22213/Heretic-WebUI](https://github.com/sss22213/Heretic-WebUI) · [中文安裝說明](https://github.com/sss22213/Heretic-WebUI/blob/master/README.zh-TW.md) | 獨立部署該專案的 `webui` 服務，共用 `outputs/` |
-| LoRA 微調、生成及組建資料 · 6003 | [sss22213/llm_lora_train_webui_unsloth](https://github.com/sss22213/llm_lora_train_webui_unsloth) · [中文安裝說明](https://github.com/sss22213/llm_lora_train_webui_unsloth/blob/main/README_TW.md) | 這是本文件所稱的 **LoRA Forge**。獨立部署其 `webui` 服務，共用 `work/` |
-| 推論與模型標籤管理 · 11434 | [ollama/ollama](https://github.com/ollama/ollama) · [Linux 版](https://ollama.com/download/linux) · [Docker 版](https://docs.ollama.com/docker) | 可沿用已部署的 Ollama。需要模型時從 [Ollama 模型庫](https://ollama.com/library) 選取標籤 |
-| 網站容器與掃描器 | Docker Hub 的 [Node](https://hub.docker.com/_/node)、[Python](https://hub.docker.com/_/python)、[ClamAV](https://hub.docker.com/r/clamav/clamav) | Docker 建置或啟動時自動下載。預設 PostgreSQL 由 [pgserver](https://pypi.org/project/pgserver/) 提供 |
-| 網站程式庫 | [PyPI](https://pypi.org/) 和 [npm](https://docs.npmjs.com/cli/v11/commands/npm-ci/) | 由建置流程安裝。[相依套件表](#相依套件)提供各版本的下載位置 |
+| Hosting, discovery and scanning · 8090 | [sss22213/NeuralForge](https://github.com/sss22213/NeuralForge) | Install [Git](https://git-scm.com/install/linux), [Docker Engine](https://docs.docker.com/engine/install/) and the [Compose plugin](https://docs.docker.com/compose/install/linux/) on the host, then follow the quick start |
+| Model processing, merging, evaluation and conversion · 8000 | [sss22213/Heretic-WebUI](https://github.com/sss22213/Heretic-WebUI) · [Setup guide](https://github.com/sss22213/Heretic-WebUI/blob/master/README.md) | Deploy its `webui` service separately and share `outputs/` |
+| LoRA fine-tuning, data generation and dataset building · 6003 | [sss22213/llm_lora_train_webui_unsloth](https://github.com/sss22213/llm_lora_train_webui_unsloth) · [Setup guide](https://github.com/sss22213/llm_lora_train_webui_unsloth/blob/main/README.md) | This is the **LoRA Forge** service referenced below. Deploy its `webui` service and share `work/` |
+| Inference and tag management · 11434 | [ollama/ollama](https://github.com/ollama/ollama) · [Linux](https://ollama.com/download/linux) · [Docker](https://docs.ollama.com/docker) | Reuse an existing Ollama instance if available. Choose model tags from the [Ollama library](https://ollama.com/library) |
+| Web and scanner images | [Node](https://hub.docker.com/_/node), [Python](https://hub.docker.com/_/python) and [ClamAV](https://hub.docker.com/r/clamav/clamav) on Docker Hub | Docker pulls these during build or startup. [pgserver](https://pypi.org/project/pgserver/) provides the default PostgreSQL server |
+| Application packages | [PyPI](https://pypi.org/) and [npm](https://docs.npmjs.com/cli/v11/commands/npm-ci/) | Installed during the build. The [dependency tables](#dependencies) link to the exact releases |
 
-**要派送 GPU 任務，請先備妥 8000、6003 和 11434 三個服務。** NeuralForge 的 Compose 只連接這些服務，詳見[同機安裝步驟](#同機安裝步驟)。[sss22213/huggingface2ollama](https://github.com/sss22213/huggingface2ollama) 是獨立的模型匯入工具，NeuralForge 不依賴它。
+**GPU dispatch checks all three services on 8000, 6003 and 11434.** NeuralForge's Compose project connects to them. Follow the [single-host setup](#single-host-setup) to install them. [sss22213/huggingface2ollama](https://github.com/sss22213/huggingface2ollama) is a separate import tool and is not required by NeuralForge.
 
-## 快速啟動
+## Quick start
 
-在 Linux 主機準備 Docker Engine 與 Docker Compose v2。以下指令用 Git 下載程式、[Bash](https://www.gnu.org/software/bash/) 執行啟動腳本、[curl](https://curl.se/download.html) 檢查網站。使用 Compose 時，主機無須另外安裝 Python、Node.js、PostgreSQL 或 ClamAV。
+Use a Linux host with Docker Engine and Docker Compose v2. The commands below use Git to clone the repository, [Bash](https://www.gnu.org/software/bash/) to run the startup script and [curl](https://curl.se/download.html) to check the site. Compose provides Python, Node.js, PostgreSQL and ClamAV.
 
-### 1. 下載並建立本機設定
+### 1. Clone and configure
 
 ```bash
 git clone https://github.com/sss22213/NeuralForge.git model_webui
@@ -34,18 +34,18 @@ cp -n .env.example .env
 chmod 600 .env
 ```
 
-用文字編輯器開啟 `.env`。若已有部署，請保留原檔，依 [設定範本](.env.example) 補上需要的欄位。
+Edit the local `.env` file. For an existing installation, keep your settings and use the [template](.env.example) to identify new options.
 
-| 設定 | 行為 |
+| Setting | Behavior |
 | --- | --- |
-| `ADMIN_USERNAME` | 預設 `admin`。使用 2 至 32 個小寫英數字、底線或連字號，第一個字元須為英數字 |
-| `ADMIN_PASSWORD` | 設定 8 至 256 個字元的獨立密碼。留空時管理員登入停用 |
-| `HUB_INVITE` | 選填。設定後，註冊新帳號需輸入邀請碼。留空時任何能連到網站的人都能註冊 |
-| `PORT` | 預設 `8090`。基本設定只綁定主機的 `127.0.0.1` |
+| `ADMIN_USERNAME` | Defaults to `admin`. Use 2–32 lowercase letters, digits, underscores or hyphens, starting with a letter or digit |
+| `ADMIN_PASSWORD` | Set a unique password of 8–256 characters. Leaving it empty disables administrator sign-in |
+| `HUB_INVITE` | Optional registration code. If empty, anyone who can reach the site can register |
+| `PORT` | Defaults to `8090`. The base configuration binds only to `127.0.0.1` on the host |
 
-請將密碼、權杖和 API 金鑰留在本機。不要貼出 `.env`、完整的 Compose 設定或未遮蔽的日誌。
+Keep passwords, tokens and API keys local. Avoid sharing `.env`, expanded Compose configuration or unredacted logs.
 
-### 2. 啟動網站與掃描器
+### 2. Start the site and scanner
 
 ```bash
 docker compose config --quiet
@@ -54,98 +54,98 @@ docker compose ps -a
 curl -fsS http://127.0.0.1:8090/api/health
 ```
 
-看到 `{"status":"ok"}` 後，開啟 [NeuralForge](http://127.0.0.1:8090)。[啟動腳本](start.sh) 會建置網站、等待健康檢查，再啟動掃描器。也可直接執行 `docker compose up -d --build`。
+Once the health check returns `{"status":"ok"}`, open [NeuralForge](http://127.0.0.1:8090). The [startup script](start.sh) builds the site, waits for the web health check and starts the scanner. You can also run `docker compose up -d --build` directly.
 
-| Compose 服務 | 依賴與用途 | 啟動後的狀態 |
+| Compose service | Components and purpose | Expected state |
 | --- | --- | --- |
-| `web` | [Dockerfile](Dockerfile) 先用 `node:22-bookworm` 建置 Vue，再用 `python:3.12-slim` 執行 FastAPI、背景工作與預設的本機 PostgreSQL | `healthy` 表示前端檔案存在且資料庫可查詢 |
-| `signatures` | 使用 `clamav/clamav:stable`，在首次部署時把病毒碼放入 `clamav-data/` | 工作完成即結束，`Exited (0)` 是正常狀態 |
-| `scanner` | 使用同一個 ClamAV 映像，透過容器內網的 `scanner:3310` 接收檔案掃描要求 | 從 `starting` 變為 `healthy`。等待期間仍可瀏覽模型 |
+| `web` | The [Dockerfile](Dockerfile) builds the Vue app with `node:22-bookworm`, then runs FastAPI, background workers and the default local PostgreSQL server in `python:3.12-slim` | `healthy` means the frontend is present and the database accepts queries |
+| `signatures` | Uses `clamav/clamav:stable` to seed the initial virus definitions in `clamav-data/` | `Exited (0)` means the one-time setup succeeded |
+| `scanner` | Uses the same ClamAV image and accepts scans at `scanner:3310` on the internal container network | Changes from `starting` to `healthy`. You can browse while it loads |
 
-### 3. 加入第一個模型
+### 3. Add a first model
 
-已有檔案時，將每個模型放在 `var/sources/` 下的獨立資料夾，例如 `var/sources/chat-v1/`。管理員進入「管理設定 → 模型來源」，選擇本機來源並按「更新索引」。若檔案在另一台電腦，登入後按「上傳模型」，選取整個模型目錄並填寫模型卡。
+For models already on the host, put each model in its own folder under `var/sources/`, such as `var/sources/chat-v1/`. As an administrator, open **Admin → Model sources**, select the local source and choose **Refresh index**. For files on another computer, sign in, choose **Upload model**, select the model directory and fill in the model card.
 
-到「我的模型」查看掃描進度。新版本預設私有，探索頁起初可能是空的。檔案檢查通過後，作者填妥授權即可公開指定版本。
+Check scan progress under **My models**. New versions are private, so Explore may initially be empty. Once the file checks pass, the author can enter the license and publish a specific version.
 
-## 功能與操作
+## Features
 
-### 探索、版本與社群
+### Discovery, versions and community
 
-- **尋找模型**。訪客可搜尋公開版本，依任務、格式、語言、授權或底模篩選，並按最新、熱門、按讚數或下載數排序。模型卡顯示作者、標籤、Markdown 說明、版本及檔案資訊。
-- **管理版本**。作者可對託管模型建立新版本、下載單檔或整版 ZIP、從舊版還原為新版本。索引模型沿用來源的檔案與變更紀錄。將模型轉回私有會隱藏該庫所有版本與討論，並移除相關社群引用。
-- **追蹤更新**。登入後可按讚、收藏、留言、追蹤作者、訂閱模型，或把模型整理成私人或共享合輯。作者發佈新版本時，追蹤者與訂閱者會收到站內通知。
-- **權限與偏好**。私有模型只對作者可見。管理員可配置全站來源和儲存位置，無法透過網站讀取其他作者的私庫。訪客與會員都能切換繁中、簡中、英文、日文及深淺色主題。訪客設定保存在瀏覽器，會員設定隨帳號保存。
+- **Find models.** Visitors can search public releases, filter by task, format, language, license or base model, and sort by recency, popularity, likes or downloads. Model cards show the author, tags, Markdown description, versions and file details.
+- **Manage versions.** Authors can create hosted versions, download a file or a full ZIP archive, and restore an older release as a new version. Indexed models follow changes at the source. Making a repository private hides all its versions and discussions and removes associated community references.
+- **Follow releases.** Members can like, bookmark, comment, follow authors, subscribe to models and organize private or shared collections. Followers and subscribers receive in-app notifications when an author publishes a version.
+- **Control access and preferences.** Only the author can see private models. Administrators manage sources and storage but cannot browse another author's private repository through the site. The UI supports Traditional Chinese, Simplified Chinese, English, Japanese and light or dark themes. Guest preferences stay in the browser. Signed-in preferences follow the account.
 
-### 上傳、索引與搬移
+### Uploads, indexing and moves
 
-| 方式 | 何時使用 | 檔案如何處理 |
+| Method | When to use it | What happens to the files |
 | --- | --- | --- |
-| 上傳託管 | 需要由網站管理檔案和版本 | 每次 1 至 2,000 個檔案，預設單檔上限 50 GiB。每 64 MiB 分段計算 SHA-256。中斷後從草稿重選原檔，符合校驗值的分段會略過 |
-| 目錄索引 | 已有本機、NAS、Heretic 或 LoRA Forge 輸出 | 新增來源時自動建清單，之後約每分鐘更新。原檔留在來源，斷線時保留清單並標示離線 |
-| Hugging Face 索引 | 想追蹤指定模型庫的分支、標籤或提交版本 | 檢查與下載鎖定同一個提交。掃描逐檔暫存，下載時重新讀取遠端。請預留最大單檔大小再加 1 GiB |
-| 搬移 | 要調整空間分配 | 管理員可將單一索引模型搬到可寫來源，讀回驗證後再依選擇清理原檔。作者搬移託管模型庫時會複製整庫、驗證並保留舊副本 |
+| Hosted upload | Let the platform manage files and releases | Upload 1–2,000 files at a time, up to 50 GiB per file by default. Each 64 MiB chunk gets a SHA-256 checksum. Resume a draft by reselecting the originals. Matching chunks are skipped |
+| Directory index | Use existing local, NAS, Heretic or LoRA Forge output folders | Adding a source builds a list automatically and refreshes it roughly every minute. Files stay in place. An offline source keeps its listing with an offline status |
+| Hugging Face index | Track a specific repository branch, tag or commit | Scans and downloads use the same resolved commit. The scanner stages one file at a time and downloads read from the remote again. Reserve the size of the largest file plus 1 GiB |
+| Move | Redistribute storage | Administrators can move an indexed model to a writable source and choose whether to remove the originals after read-back verification. Moving a hosted repository as its author copies and verifies all versions and retains the previous copy |
 
-「模型來源」決定清單讀取哪些檔案。「上傳位置」決定新上傳與訓練產物寫到哪裡。修改預設位置不會搬動舊模型。詳見[管理員指南](docs/admin-guide.md)。
+**Model sources** control what appears in the index. **Upload locations** control where new uploads and training outputs go. Changing the default leaves existing models in place. See the [administrator guide in Traditional Chinese](docs/admin-guide.md).
 
-### 檔案檢查與行為報告
+### File checks and behavior reports
 
-**檔案檢查**會核對路徑、大小、格式、雜湊與分片，並使用 ClamAV 掃描。檔案未通過前，該版本無法公開、下載或送交訓練。掃描採 8 MiB 區塊與 64 KiB 重疊，對跨區塊特徵與整檔解析仍有限制。
+**File checks** cover paths, sizes, formats, hashes, shards and ClamAV scans. Versions must pass before publication, download or training. The scanner uses 8 MiB windows with a 64 KiB overlap, which limits detection across windows and analysis that requires the whole file.
 
-**模型行為掃描**是選用功能。將 `BEHAVIOR_JUDGE` 設為已安裝的本機評分模型後，成功匯入推論引擎的版本會排入 60 題中英測試。報告列出各類結果、不確定及未評分項目，只供參考，不影響公開、下載、訓練或排名。
+**Model behavior checks** are optional. Set `BEHAVIOR_JUDGE` to an installed local grading model to queue 60 Chinese and English prompts after a successful runtime import. Reports include category results, uncertain judgments and ungraded responses. They have no effect on visibility, downloads, training or ranking.
 
-## 訓練與生成
+## Training and generation
 
-### 模型格式與可用操作
+### Model formats and available actions
 
-| 類型 | 檔案要求 | 可用操作 |
+| Type | Files required | Available actions |
 | --- | --- | --- |
-| Safetensors | 託管需要 `config.json` 和 `.safetensors` 權重。完整底模還需 `model.safetensors` 或 `model.safetensors.index.json` 與全部分片，並附支援的分詞器 | LoRA 微調、Heretic 處理、合併底模、評測與轉換匯入 |
-| LoRA Adapter | 同一模型根目錄下的 `adapter_config.json` 和 `adapter_model.safetensors` | 選擇訓練時的原始底模合併，再將完整模型匯入 Ollama |
-| GGUF | 至少一個有效的 `.gguf` 權重檔，分片模型需備齊分片 | 直接匯入 Ollama。連結後可試聊、生成訓練資料或使用 Ollama 評測 |
+| Safetensors | Hosting requires `config.json` and `.safetensors` weights. A full base also needs `model.safetensors` or `model.safetensors.index.json` with all shards, plus a supported tokenizer | Fine-tune LoRA, process with Heretic, serve as a merge base, evaluate or convert for import |
+| LoRA adapter | Both `adapter_config.json` and `adapter_model.safetensors` at the model root | Merge with the original training base, then import the full result into Ollama |
+| GGUF | At least one valid `.gguf` file, with all parts for a split model | Import directly into Ollama. Once linked, use chat, training data generation or Ollama evaluation |
 
-完整底模可用的分詞器檔名包括 `tokenizer.json`、`tokenizer.model`、`spiece.model` 或 `vocab.json`。以上為平台辨識條件，實際架構支援取決於外部引擎。
+The full-model check recognizes `tokenizer.json`, `tokenizer.model`, `spiece.model` or `vocab.json`. The external engine must also support the model architecture.
 
-### 從資料集到試聊
+### From training data to chat
 
-1. 在「訓練資料」上傳私人 JSONL，每行一筆，單檔上限 128 MiB。微調支援 `messages`、`sharegpt`、`messages_json`、`text`、`prompt_completion`、`fable_trace`。也可在任務中指定 Hugging Face 資料集 ID、設定及切分。
-2. 開啟完整底模，選「訓練與生成 → LoRA 微調」。選擇資料集與產物位置，按「進階參數」設定，最後按「加入佇列」。
-3. 在「任務中心」查看進度與「參數與日誌」。從完成的任務開啟 Adapter，選「合併 LoRA」。網站會記錄訓練底模。若匯入的私有索引 Adapter 缺少關聯，作者可在送出時選擇並確認原始底模。
-4. 開啟合併結果，在「模型管理 → 匯入 Ollama」選擇格式和量化方式。匯入後可從模型頁試聊，原始版本仍保留在原位置。
+1. Under **Training data**, upload private JSONL with one record per line, up to 128 MiB per file. Fine-tuning supports `messages`, `sharegpt`, `messages_json`, `text`, `prompt_completion` and `fable_trace`. You can also specify a Hugging Face dataset ID, configuration and split in the job form.
+2. Open a full base model and choose **Train & generate → LoRA fine-tuning**. Choose a dataset and output location, review **Advanced settings**, then select **Queue job**.
+3. Track progress in **Jobs → Parameters and logs**. Open the resulting adapter and select **Merge LoRA**. NeuralForge records the training base. For a private indexed adapter with no link, the author can select and confirm the original base when submitting the merge.
+4. Open the merged version and choose **Manage model → Import into Ollama**. Select a format and quantization. Once imported, try chat from the model page. The original hosted version stays in place.
 
-`messages` 格式的單行範例，可存為 `train.jsonl` 測試資料格式。
+Save this one-line `messages` example as `train.jsonl` to check the input format.
 
 ```json
-{"messages":[{"role":"user","content":"什麼是 LoRA？"},{"role":"assistant","content":"LoRA 透過訓練小型低秩矩陣來調整模型。"}]}
+{"messages":[{"role":"user","content":"What is LoRA?"},{"role":"assistant","content":"LoRA adapts a model by training small low-rank matrices."}]}
 ```
 
-### 七種任務與進階參數
+### Seven job types and advanced settings
 
-| 服務 | 任務 | 欄位數 | 可以調整的內容與結果 |
+| Service | Job | Fields | Controls and results |
 | --- | --- | ---: | --- |
-| LoRA Forge | LoRA 微調 | 31 | 調整秩、Alpha、Dropout、目標模組、序列長度、學習率與排程。`max_steps=0` 改用 Epoch，輸出 Adapter |
-| LoRA Forge | 生成訓練資料 | 17 | 從站內 `messages` 資料或遠端資料集取樣，設定生成模式、並行數、上下文與長度，完成後預覽樣本 |
-| LoRA Forge | 組建訓練資料 | 5 | 在生成任務選擇切分、推理與正文長度條件，將符合條件的樣本存成私人資料集 |
-| Heretic | 模型處理 | 59 | 選擇通道、修改方式、試驗次數、記憶體設定與評測資料。輸出完整模型或 Adapter，支援重新匯出可用的候選試驗 |
-| Heretic | 合併 LoRA | 2 | 指定輸出名稱後綴，可覆寫 Alpha 或留空沿用 Adapter 的值，輸出完整模型 |
-| Heretic | 能力評測 | 11 | 選 Hugging Face 或已連結的 Ollama 後端，指定評測項目、範例數、樣本上限及快取，在任務中查看結果 |
-| Heretic | 匯入 Ollama | 6 | 為完整 Safetensors 選擇格式、量化、Modelfile 及是否保留中間檔。已有的 GGUF 可直接匯入 |
+| LoRA Forge | LoRA fine-tuning | 31 | Set rank, alpha, dropout, target modules, sequence length, learning rate and schedule. Set `max_steps=0` to train by epoch. Produces an adapter |
+| LoRA Forge | Generate training data | 17 | Sample a hosted `messages` dataset or a remote dataset. Set generation mode, parallel requests, context and length, then preview the results |
+| LoRA Forge | Build training data | 5 | Select a split and filter generated records by reasoning and response length. Save accepted samples as a private dataset |
+| Heretic | Model processing | 59 | Select channel, modifier, trial count, memory settings and evaluation data. Export a full model or adapter and re-export eligible trials |
+| Heretic | Merge LoRA | 2 | Choose an output suffix and optionally override alpha. Leave alpha blank to use the adapter value. Produces a full model |
+| Heretic | Evaluation | 11 | Choose Hugging Face or a linked Ollama runtime, tasks, few-shot examples, sample limit and caching. View results in the job |
+| Heretic | Import into Ollama | 6 | Choose format, quantization, Modelfile and intermediate file retention for full Safetensors models. Existing GGUF files use direct import |
 
-共 **131 個欄位**，依任務分別計算，包含條件式與重複欄位。進階表單可搜尋原生欄位名稱、只看修改項目或套用同類任務設定。微調提供 Qwen FineTome、Qwen FABLE、Gemma FineTome 與 Qwen4 MoE 範本。登入後可用 `GET /api/job-options` 查看型別、範圍和選項，另見[完整欄位索引](docs/gpu-options.md)。
+The **131 fields** count each job separately, including conditional and repeated fields. Search by native field name, show changed values only or reuse a previous job of the same type. Fine-tuning presets include Qwen FineTome, Qwen FABLE, Gemma FineTome and Qwen4 MoE. Signed-in users can inspect types, ranges and choices at `GET /api/job-options`. See the [field index in Traditional Chinese](docs/gpu-options.md).
 
-## 選用服務
+## Optional services
 
-需要區網或 NAS 時，可在 `.env` 中現有的 `COMPOSE_FILE` 末尾附加 `:compose.lan.yaml` 或 `:compose.nas.yaml`。只用模型託管功能可跳過以下 GPU 設定。
+To enable LAN or NAS access, append `:compose.lan.yaml` or `:compose.nas.yaml` to the existing `COMPOSE_FILE` in `.env`. Skip the GPU steps below for hosting only.
 
-### 同機安裝步驟
+### Single-host setup
 
-以下指令假設三個專案放在同一台 Linux 主機的相鄰目錄。從快速啟動建立的 `model_webui/` 執行，使用 Bash。已有服務時請沿用原始目錄，直接跳到第 4 步修改路徑。
+These Bash commands assume three sibling project directories on one Linux host. Run them from the `model_webui/` directory created in the quick start. If the engines are already running, keep their existing directories and start at step 4.
 
-**1. 準備 GPU 與 Ollama。** 一起部署兩個原生 WebUI 時，依 LoRA Forge 的要求使用 Docker Engine 28 以上、[NVIDIA 驅動程式](https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/index.html) 及 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) 1.19 以上。依 [CDI 指南](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html) 確認 `nvidia-ctk cdi list` 包含 `nvidia.com/gpu=all`，並確認 `nvidia-smi` 可用。
+**1. Prepare the GPU and Ollama.** For both native WebUIs on one host, follow LoRA Forge's requirements for Docker Engine 28 or newer, an [NVIDIA driver](https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/index.html) and [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) 1.19 or newer. Check that `nvidia-smi` works and `nvidia-ctk cdi list` includes `nvidia.com/gpu=all`. See the [CDI guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html).
 
-依 [Ollama 官方 Docker 安裝說明](https://docs.ollama.com/docker) 或 [Linux 安裝說明](https://docs.ollama.com/linux) 啟動一個 Ollama。三個容器都必須能連到它。若 Ollama 只監聽主機的 `127.0.0.1`，容器無法透過 `host.docker.internal` 存取，請依[監聽位址說明](https://docs.ollama.com/faq#how-can-i-expose-ollama-on-my-network) 設定容器可達的位址。將原生服務限制在可信網路內，避免直接對外公開。
+Start one Ollama instance using the official [Docker instructions](https://docs.ollama.com/docker) or [Linux instructions](https://docs.ollama.com/linux). All three web containers must reach it. An instance listening only on the host's `127.0.0.1` is unreachable via `host.docker.internal`. Follow the [bind address instructions](https://docs.ollama.com/faq#how-can-i-expose-ollama-on-my-network) to choose an address reachable from the containers. Restrict these services to trusted networks.
 
-**2. 取得兩個原生 WebUI 並建立共享目錄。** [Heretic 的 Dockerfile](https://github.com/sss22213/Heretic-WebUI/blob/master/Dockerfile) 會安裝專案內附的 Heretic 及轉換工具。[LoRA Forge 的 Dockerfile](https://github.com/sss22213/llm_lora_train_webui_unsloth/blob/main/Dockerfile) 使用 [Unsloth 映像](https://hub.docker.com/r/unsloth/unsloth)。這些執行環境由各自的容器管理。
+**2. Get both native WebUIs and create the shared directories.** The [Heretic Dockerfile](https://github.com/sss22213/Heretic-WebUI/blob/master/Dockerfile) installs the bundled Heretic source and conversion tools. The [LoRA Forge Dockerfile](https://github.com/sss22213/llm_lora_train_webui_unsloth/blob/main/Dockerfile) uses the [Unsloth image](https://hub.docker.com/r/unsloth/unsloth). Each engine manages its own runtime.
 
 ```bash
 git clone https://github.com/sss22213/Heretic-WebUI.git ../heretic
@@ -155,14 +155,14 @@ mkdir -p ../heretic/outputs ../lora-forge/work/{models,datasets,outputs}
 ( cd ../lora-forge && cp -n .env.example .env && chmod 600 .env )
 ```
 
-**3. 啟動兩個 API。** 每個專案使用自己的 `.env`。請先檢查 [Heretic Compose](https://github.com/sss22213/Heretic-WebUI/blob/master/docker-compose.yml) 與 [LoRA Forge Compose](https://github.com/sss22213/llm_lora_train_webui_unsloth/blob/main/docker-compose.yml) 的連接埠、掛載權限及所需憑證。以下只啟動兩個 `webui`，不需要額外啟動 JupyterLab。
+**3. Start the two APIs.** Each project reads its own `.env`. Review ports, mount permissions and any credentials in the [Heretic Compose file](https://github.com/sss22213/Heretic-WebUI/blob/master/docker-compose.yml) and [LoRA Forge Compose file](https://github.com/sss22213/llm_lora_train_webui_unsloth/blob/main/docker-compose.yml). These commands start only the two `webui` services. JupyterLab is optional.
 
 ```bash
 ( cd ../heretic && docker compose up -d --build webui )
 ( cd ../lora-forge && docker compose up -d --build webui )
 ```
 
-**4. 設定 NeuralForge。** 在 `model_webui/.env` 中新增或更新以下項目。保留既有的 LAN 或 NAS 附加檔與其他設定。`HERETIC_ROOT` 指向包含 `outputs/` 的專案根目錄，`FORGE_WORK` 則指向 `work/` 本身。若已有安裝，請換成實際路徑。
+**4. Configure NeuralForge.** Add or update these entries in `model_webui/.env`, preserving any existing LAN or NAS overlays and other settings. `HERETIC_ROOT` points to the project directory containing `outputs/`, while `FORGE_WORK` points to `work/` itself. Substitute the actual paths for an existing installation.
 
 ```dotenv
 COMPOSE_FILE=compose.yaml:compose.gpu.yaml
@@ -175,7 +175,7 @@ OLLAMA_URL=http://host.docker.internal:11434
 OLLAMA_CONTAINER_URL=http://host.docker.internal:11434
 ```
 
-**5. 從網站容器測試連線。** 三行都出現 `OK` 表示容器能取得預期的健康資訊。這個測試不會下載模型或提交訓練任務，也不會驗證共享目錄的寫入權限。
+**5. Test from the web container.** Three `OK` results confirm that the container can read the expected health responses. This check does not download models, submit jobs or test write access to the shared directories.
 
 ```bash
 docker compose config --quiet
@@ -201,86 +201,86 @@ for key, path, flag in [
 PYTHON
 ```
 
-### GPU 與推論服務
+### GPU and inference services
 
-[GPU 附加檔](compose.gpu.yaml) 連接已部署的服務。驅動程式、GPU 運算環境、訓練框架與顯示記憶體由運算主機提供。網站容器透過 HTTP 派工，並透過共享目錄交換檔案。服務需實作 [任務介面](hub/jobs.py) 使用的 API。
+The [GPU overlay](compose.gpu.yaml) connects to separately deployed services. The compute host provides drivers, GPU runtime, training frameworks and GPU memory. The web container submits jobs over HTTP and exchanges files through shared directories. Engines must implement the APIs used by the [job dispatcher](hub/jobs.py).
 
-| 服務與預設埠 | 連線設定 | 共享目錄或檢查方式 |
+| Service and default port | Connection setting | Shared paths or checks |
 | --- | --- | --- |
-| Heretic · 8000 | `HERETIC_URL` | 主機 `HERETIC_ROOT/outputs` 與引擎的 `/outputs` 必須是同一目錄。透過 `/api/health` 檢查 |
-| LoRA Forge · 6003 | `FORGE_URL` | 主機 `FORGE_WORK` 對應引擎 `/workspace/work`，必須已有 `models/`、`datasets/`、`outputs/`。透過 `/api/health` 檢查 |
-| Ollama · 11434 | 網站使用 `OLLAMA_URL`，兩個引擎使用 `OLLAMA_CONTAINER_URL` | 兩個網址要連到同一個 Ollama。`/api/ps` 顯示已載入的模型 |
+| Heretic · 8000 | `HERETIC_URL` | Host `HERETIC_ROOT/outputs` must map to the engine's `/outputs`. Health check at `/api/health` |
+| LoRA Forge · 6003 | `FORGE_URL` | Host `FORGE_WORK` maps to the engine's `/workspace/work` and must contain `models/`, `datasets/` and `outputs/`. Health check at `/api/health` |
+| Ollama · 11434 | `OLLAMA_URL` for the site and `OLLAMA_CONTAINER_URL` for the engines | Both addresses must reach the same Ollama instance. `/api/ps` lists loaded models |
 
-預設網址使用 `http://host.docker.internal` 加上對應埠。請確認容器可以連線，並讓網站執行帳號有權寫入所需目錄。Compose 不會自動建立缺少的 GPU 掛載目錄。設定 `FORGE_OUTPUTS_READ_ONLY=true` 可防止將模型搬入 6003 的輸出目錄。
+The default URLs use `http://host.docker.internal` with the corresponding port. Check connectivity from the containers and give the web service account write access to the required directories. Compose will not create missing GPU mount paths. Set `FORGE_OUTPUTS_READ_ONLY=true` to prevent moves into the LoRA Forge output folder.
 
-**派工條件**。GPU 佇列在派工前會檢查三個服務。即使只要微調，其他服務無法連線或仍忙碌時也可能等待。`GPU_CHECK=1` 會在容器可執行 `nvidia-smi` 時額外檢查 GPU 程序。背景工作需要 `HUB_WORKER=1`。
+**Job scheduling.** The GPU queue checks all three services before dispatch. Even a fine-tuning job can wait when another service is busy or unreachable. With `GPU_CHECK=1`, the worker also checks GPU processes if `nvidia-smi` is available inside the container. Background jobs require `HUB_WORKER=1`.
 
-- **Ollama 管理**。管理員可依標籤、架構或量化搜尋，查看已載入模型與顯示記憶體用量，下載、複製、載入、釋放或刪除標籤。下載至 Ollama 不會自動在探索頁公開。平台保留 `mh-` 前綴供站內模型使用。
-- **OpenAI 相容生成**。可使用既有端點或自行部署 [vLLM](https://docs.vllm.ai/en/stable/serving/openai_compatible_server/)。管理員可設定 6003 容器能連到的 `FORGE_OPENAI_URL`，以及選用的 `FORGE_OPENAI_API_KEY`。只有管理員能選用此後端。送出前請確認資料可傳給該服務。
-- **Hugging Face**。從[模型庫](https://huggingface.co/models)或[資料集目錄](https://huggingface.co/datasets)取得 ID。受限模型需先取得授權，再從[權杖設定](https://huggingface.co/settings/tokens)建立唯讀權杖，填入網站的 `HF_TOKEN`。訓練資料集的授權由各訓練服務管理。
+- **Ollama administration.** Search by tag, architecture or quantization, inspect loaded models and VRAM usage, and pull, copy, load, unload or delete tags. Pulling into Ollama does not publish a model to Explore. The `mh-` prefix is reserved for platform-managed models.
+- **OpenAI-compatible generation.** Use an existing endpoint or deploy [vLLM](https://docs.vllm.ai/en/stable/serving/openai_compatible_server/). Configure `FORGE_OPENAI_URL` with an address reachable from the LoRA Forge container and optionally set `FORGE_OPENAI_API_KEY`. Only administrators can select this backend. Confirm that the dataset may be sent to that service.
+- **Hugging Face.** Find IDs in the [model catalog](https://huggingface.co/models) and [dataset catalog](https://huggingface.co/datasets). For a restricted model, obtain access first, then create a read-only token in [token settings](https://huggingface.co/settings/tokens) and set `HF_TOKEN` on the site. Training services manage their own dataset credentials.
 
-### 區網與 NAS
+### LAN and NAS access
 
-- [區網附加檔](compose.lan.yaml) 會保留本機入口，並在 `LAN_IP` 指定的主機位址額外開放 `PORT`。跨網路使用時請配置 HTTPS 反向代理，再設 `HTTPS_ONLY=1` 讓登入 Cookie 只經 HTTPS 傳送。請限制外部引擎與共享目錄的直接存取。
-- [NAS 附加檔](compose.nas.yaml) 需要主機先掛載 [SMB](https://ubuntu.com/server/docs/how-to/samba/mount-cifs-shares-permanently/) 或 [NFS](https://ubuntu.com/server/docs/how-to/networking/install-nfs/)。`NAS_ROOT` 是掛載後的專用絕對路徑，`NAS_SOURCE` 填入 `findmnt --nofsroot -T /掛載目錄 -no SOURCE` 的結果，`NAS_MARKER` 則要與該目錄的 `.hub-id` 內容一致。建立 `sources/` 子目錄即可作為索引來源。驗證失敗時，網站不會把指定給 NAS 的上傳改存本機。
+- The [LAN overlay](compose.lan.yaml) keeps the loopback binding and also publishes `PORT` on the host address specified by `LAN_IP`. For network access, configure an HTTPS reverse proxy and then set `HTTPS_ONLY=1` to send session cookies over HTTPS only. Restrict direct access to external engines and shared folders.
+- The [NAS overlay](compose.nas.yaml) requires a host-mounted [SMB](https://ubuntu.com/server/docs/how-to/samba/mount-cifs-shares-permanently/) or [NFS](https://ubuntu.com/server/docs/how-to/networking/install-nfs/) share. Set `NAS_ROOT` to the absolute path of a dedicated directory, `NAS_SOURCE` to the output of `findmnt --nofsroot -T /mount/path -no SOURCE` and `NAS_MARKER` to the contents of `.hub-id` in that directory. Create a `sources/` subdirectory for indexing. If validation fails, uploads assigned to the NAS will not silently fall back to local storage.
 
-## 相依套件
+## Dependencies
 
-### Python 後端
+### Python backend
 
-[requirements.txt](requirements.txt) 固定以下 16 個直接依賴的版本。Docker 建置會安裝整份清單並執行 `pip check`。點選套件名稱可前往該版本的 PyPI 頁面查看安裝指令和發布檔案。pytest 與 Ruff 供測試及開發使用。
+[requirements.txt](requirements.txt) pins these 16 direct dependencies. The Docker build installs the entire file and runs `pip check`. Select a package name to see its installation command and release files on PyPI. Pytest and Ruff are used for testing and development.
 
-| 套件 | 版本 | 用途 | 在 NeuralForge 中負責的工作 |
+| Package | Version | Area | Role in NeuralForge |
 | --- | --- | --- | --- |
-| [`fastapi`](https://pypi.org/project/fastapi/0.168.3/) | `0.168.3` | 網站 API | 提供帳號、模型、檔案、任務與管理介面，並提供前端靜態檔案 |
-| [`uvicorn`](https://pypi.org/project/uvicorn/0.58.0/) | `0.58.0` | 伺服器 | 在容器的 8090 埠執行 ASGI 應用程式 `hub.main:app` |
-| [`pydantic`](https://pypi.org/project/pydantic/2.14.4/) | `2.14.4` | 輸入驗證 | 驗證模型卡、檔案清單、任務參數，並產生進階表單所用的欄位結構 |
-| [`argon2-cffi`](https://pypi.org/project/argon2-cffi/25.1.0/) | `25.1.0` | 帳號 | 建立與比對一般使用者及管理員的密碼雜湊 |
-| [`python-dotenv`](https://pypi.org/project/python-dotenv/1.2.4/) | `1.2.4` | 設定 | 直接執行 Python 時從專案根目錄讀取 `.env`。Compose 部署由容器環境提供設定 |
-| [`httpx`](https://pypi.org/project/httpx/0.29.0/) | `0.29.0` | 服務通訊 | 查詢服務狀態、讀取 Hugging Face 檔案、派送任務與串流 Ollama 回應 |
-| [`pgserver`](https://pypi.org/project/pgserver/0.1.4/) | `0.1.4` | 本機資料庫 | 未設定 `DATABASE_URL` 時啟動本機 PostgreSQL，資料位於 `var/pg/` |
-| [`psycopg`](https://pypi.org/project/psycopg/3.3.10/) | `3.3.10` | 資料庫驅動 | 執行 SQL、交易、JSONB 讀寫及快照的 COPY 作業 |
-| [`psycopg-binary`](https://pypi.org/project/psycopg-binary/3.3.10/) | `3.3.10` | 原生元件 | 提供與 psycopg 同版的預編譯 PostgreSQL 用戶端元件 |
-| [`psycopg-pool`](https://pypi.org/project/psycopg-pool/3.3.4/) | `3.3.4` | 連線池 | 讓 API 與背景工作重複使用資料庫連線 |
-| [`safetensors`](https://pypi.org/project/safetensors/0.8.0/) | `0.8.0` | 模型解析 | 讀取張量名稱、型別與形狀，統計參數數量 |
-| [`gguf`](https://pypi.org/project/gguf/0.19.0/) | `0.19.0` | 模型解析 | 讀取 GGUF 張量及量化型別，檢查檔案結構 |
-| [`numpy`](https://pypi.org/project/numpy/2.5.5/) | `2.5.5` | 陣列處理 | 支援權重讀取器的陣列操作，以及測試用的小型張量 |
-| [`stream-zip`](https://pypi.org/project/stream-zip/0.0.84/) | `0.0.84` | 下載 | 將版本內檔案串流打包成 ZIP64，省去預先建立完整壓縮檔的空間 |
-| [`pytest`](https://pypi.org/project/pytest/9.2.0/) | `9.2.0` | 測試 | 在隔離的 PostgreSQL 上執行 API、權限、索引、儲存與任務測試 |
-| [`ruff`](https://pypi.org/project/ruff/0.17.8/) | `0.17.8` | 開發 | 檢查 Python 程式碼與格式，協助找出未定義或未使用的名稱 |
+| [`fastapi`](https://pypi.org/project/fastapi/0.168.3/) | `0.168.3` | Web API | Serves account, model, file, job and admin endpoints and the built frontend |
+| [`uvicorn`](https://pypi.org/project/uvicorn/0.58.0/) | `0.58.0` | Server | Runs the ASGI application `hub.main:app` on container port 8090 |
+| [`pydantic`](https://pypi.org/project/pydantic/2.14.4/) | `2.14.4` | Validation | Validates model cards, file lists and jobs and generates schemas for advanced controls |
+| [`argon2-cffi`](https://pypi.org/project/argon2-cffi/25.1.0/) | `25.1.0` | Accounts | Hashes and verifies member and administrator passwords |
+| [`python-dotenv`](https://pypi.org/project/python-dotenv/1.2.4/) | `1.2.4` | Configuration | Loads the root `.env` for direct Python runs. Compose supplies settings through the container environment |
+| [`httpx`](https://pypi.org/project/httpx/0.29.0/) | `0.29.0` | HTTP client | Probes services, fetches Hugging Face files, submits jobs and streams Ollama responses |
+| [`pgserver`](https://pypi.org/project/pgserver/0.1.4/) | `0.1.4` | Local database | Starts local PostgreSQL under `var/pg/` when `DATABASE_URL` is unset |
+| [`psycopg`](https://pypi.org/project/psycopg/3.3.10/) | `3.3.10` | Database driver | Handles SQL, transactions, JSONB and COPY operations for snapshots |
+| [`psycopg-binary`](https://pypi.org/project/psycopg-binary/3.3.10/) | `3.3.10` | Native runtime | Provides the prebuilt PostgreSQL client implementation matching psycopg |
+| [`psycopg-pool`](https://pypi.org/project/psycopg-pool/3.3.4/) | `3.3.4` | Connection pool | Reuses database connections across API requests and workers |
+| [`safetensors`](https://pypi.org/project/safetensors/0.8.0/) | `0.8.0` | Model inspection | Reads tensor names, data types and shapes to count parameters |
+| [`gguf`](https://pypi.org/project/gguf/0.19.0/) | `0.19.0` | Model inspection | Reads GGUF tensors and quantization types and checks file structure |
+| [`numpy`](https://pypi.org/project/numpy/2.5.5/) | `2.5.5` | Arrays | Supports array operations in model readers and small test tensors |
+| [`stream-zip`](https://pypi.org/project/stream-zip/0.0.84/) | `0.0.84` | Downloads | Streams version files as ZIP64 without storing a complete archive first |
+| [`pytest`](https://pypi.org/project/pytest/9.2.0/) | `9.2.0` | Testing | Runs API, access, indexing, storage and job tests against isolated PostgreSQL |
+| [`ruff`](https://pypi.org/project/ruff/0.17.8/) | `0.17.8` | Development | Checks and formats Python code, including undefined and unused names |
 
-### 前端與工具
+### Frontend and tooling
 
-[package.json](ui/package.json) 宣告 6 個前端依賴及 4 個開發依賴。點選套件名稱可查看原始碼，點選版本可直接下載 [package-lock.json](ui/package-lock.json) 鎖定的 npm 壓縮檔。一般安裝只需執行 `npm --prefix ui ci`。正式網站只提供建置後的靜態檔案，不需執行 Node.js 伺服器。
+[package.json](ui/package.json) declares six frontend dependencies and four development dependencies. Select a package name for its source or a version to download the npm archive pinned in [package-lock.json](ui/package-lock.json). For a normal install, run `npm --prefix ui ci` once. The production site serves the compiled assets without a Node.js server.
 
-| 套件原始碼 | 下載（.tgz） | 用途 | 在 NeuralForge 中負責的工作 |
+| Package source | Download (.tgz) | Area | Role in NeuralForge |
 | --- | --- | --- | --- |
-| [`vue`](https://github.com/vuejs/core) | [`3.5.48`](https://registry.npmjs.org/vue/-/vue-3.5.48.tgz) | 介面 | 驅動模型清單、任務表單、對話框與即時狀態更新 |
-| [`lucide-vue-next`](https://github.com/lucide-icons/lucide) | [`0.562.0`](https://registry.npmjs.org/lucide-vue-next/-/lucide-vue-next-0.562.0.tgz) | 圖示 | 提供導覽、檔案操作、掃描和任務狀態圖示 |
-| [`@fontsource-variable/inter`](https://github.com/fontsource/font-files) | [`5.3.2`](https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.2.tgz) | 字型 | 將 Inter 可變字型打包至前端，瀏覽器從本站載入 |
-| [`marked`](https://github.com/markedjs/marked) | [`15.0.12`](https://registry.npmjs.org/marked/-/marked-15.0.12.tgz) | 模型卡 | 將模型說明的 Markdown 轉為 HTML |
-| [`dompurify`](https://github.com/cure53/DOMPurify) | [`3.5.1`](https://registry.npmjs.org/dompurify/-/dompurify-3.5.1.tgz) | 模型卡 | 在顯示前清理 marked 產生的 HTML |
-| [`@noble/hashes`](https://github.com/paulmillr/noble-hashes) | [`2.5.1`](https://registry.npmjs.org/@noble/hashes/-/hashes-2.5.1.tgz) | 上傳校驗 | 瀏覽器無法使用 Web Crypto 時，提供分段 SHA-256 計算 |
-| [`vite`](https://github.com/vitejs/vite) | [`7.3.8`](https://registry.npmjs.org/vite/-/vite-7.3.8.tgz) | 建置 | 打包正式版靜態資源，開發時將 `/api` 代理到本機 8090 |
-| [`@vitejs/plugin-vue`](https://github.com/vitejs/vite-plugin-vue) | [`6.1.2`](https://registry.npmjs.org/@vitejs/plugin-vue/-/plugin-vue-6.1.2.tgz) | 建置 | 讓 Vite 編譯 Vue 單檔元件與範本 |
-| [`prettier`](https://github.com/prettier/prettier) | [`3.10.3`](https://registry.npmjs.org/prettier/-/prettier-3.10.3.tgz) | 開發 | 統一前端原始碼排版 |
-| [`playwright-core`](https://github.com/microsoft/playwright) | [`1.60.0`](https://registry.npmjs.org/playwright-core/-/playwright-core-1.60.0.tgz) | 測試 | 以 Chromium 測試登入視窗、語言、主題、手機畫面及逾時復原。瀏覽器需另裝 |
+| [`vue`](https://github.com/vuejs/core) | [`3.5.48`](https://registry.npmjs.org/vue/-/vue-3.5.48.tgz) | UI | Drives the catalog, job forms, dialogs and reactive status updates |
+| [`lucide-vue-next`](https://github.com/lucide-icons/lucide) | [`0.562.0`](https://registry.npmjs.org/lucide-vue-next/-/lucide-vue-next-0.562.0.tgz) | Icons | Provides navigation, file, scan and job status icons |
+| [`@fontsource-variable/inter`](https://github.com/fontsource/font-files) | [`5.3.2`](https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.2.tgz) | Typography | Bundles the Inter variable font so browsers load it from this site |
+| [`marked`](https://github.com/markedjs/marked) | [`15.0.12`](https://registry.npmjs.org/marked/-/marked-15.0.12.tgz) | Model cards | Parses Markdown descriptions into HTML |
+| [`dompurify`](https://github.com/cure53/DOMPurify) | [`3.5.1`](https://registry.npmjs.org/dompurify/-/dompurify-3.5.1.tgz) | Model cards | Sanitizes the HTML produced by marked before display |
+| [`@noble/hashes`](https://github.com/paulmillr/noble-hashes) | [`2.5.1`](https://registry.npmjs.org/@noble/hashes/-/hashes-2.5.1.tgz) | Upload checks | Computes chunk SHA-256 when Web Crypto is unavailable |
+| [`vite`](https://github.com/vitejs/vite) | [`7.3.8`](https://registry.npmjs.org/vite/-/vite-7.3.8.tgz) | Build | Builds production assets and proxies `/api` to local port 8090 during development |
+| [`@vitejs/plugin-vue`](https://github.com/vitejs/vite-plugin-vue) | [`6.1.2`](https://registry.npmjs.org/@vitejs/plugin-vue/-/plugin-vue-6.1.2.tgz) | Build | Compiles Vue single-file components and templates in Vite |
+| [`prettier`](https://github.com/prettier/prettier) | [`3.10.3`](https://registry.npmjs.org/prettier/-/prettier-3.10.3.tgz) | Development | Formats frontend source files |
+| [`playwright-core`](https://github.com/microsoft/playwright) | [`1.60.0`](https://registry.npmjs.org/playwright-core/-/playwright-core-1.60.0.tgz) | Testing | Drives Chromium to test sign-in UI, languages, themes, mobile layout and timeout recovery. Install the browser separately |
 
-## 維運與除錯
+## Operations and troubleshooting
 
-### 資料放在哪裡
+### Data locations
 
-| 位置或設定 | 用途與容量規劃 |
+| Location or setting | Purpose and capacity planning |
 | --- | --- |
-| `var/pg/`、`DATABASE_URL` | 預設由 pgserver 管理本機 PostgreSQL。若指定[外部 PostgreSQL](https://www.postgresql.org/download/linux/)，網站會改用該連線。主機和容器不可同時啟動同一份資料目錄 |
-| `var/objects/`、`var/uploads/`、`var/datasets/` | 保存本機託管版本、自訂本機上傳位置及私人資料集。`HUB_MAX_GIB=50` 限制單檔大小，總容量另受磁碟空間限制 |
-| `var/cache/`、`CACHE_GIB` | 暫存非本機託管版本，預設快取上限 128 GiB。另預留上傳分段、模型副本及訓練輸出空間 |
-| `var/sources/`、NAS 與外部工作目錄 | 索引保留來源檔案的位置。請另外備份原始權重及外部引擎的資料 |
-| `clamav-data/` | 儲存 ClamAV 病毒碼，容器重建後繼續使用 |
+| `var/pg/`, `DATABASE_URL` | By default pgserver manages local PostgreSQL. Set a connection URL to use an [external PostgreSQL server](https://www.postgresql.org/download/linux/). Never start the same database directory from both the host and a container |
+| `var/objects/`, `var/uploads/`, `var/datasets/` | Local hosted versions, custom local upload locations and private datasets. `HUB_MAX_GIB=50` sets the per-file limit. Available disk space determines total capacity |
+| `var/cache/`, `CACHE_GIB` | Local cache for hosted versions stored elsewhere, with a default limit of 128 GiB. Allow extra space for upload chunks, staged copies and training outputs |
+| `var/sources/`, NAS and external work directories | Indexed files stay at their source. Back up the original weights and external engine data separately |
+| `clamav-data/` | Persists ClamAV definitions across container rebuilds |
 
-`docker compose down` 會停止服務，保留主機掛載的資料。建立快照前先完成工作和上傳草稿並暫停寫入。快照包含密碼雜湊及私人內容，請限制存取。詳見[備份與還原](docs/operations.md#備份及還原)。
+`docker compose down` stops services and leaves host-mounted data in place. Before taking a snapshot, finish pending jobs and drafts and pause writes. Snapshots contain password hashes and private data. Restrict access and see the [backup and restore instructions in Traditional Chinese](docs/operations.md#備份及還原).
 
-### 診斷常見問題
+### Diagnosing common issues
 
 ```bash
 docker compose ps -a
@@ -289,17 +289,17 @@ curl -fsS http://127.0.0.1:8090/api/health
 curl -fsS http://127.0.0.1:8090/api/services
 ```
 
-| 現象 | 檢查方式 |
+| Symptom | What to check |
 | --- | --- |
-| 網站正常，但外部服務離線 | `/api/health` 只檢查網站和資料庫。「服務狀態」與 `/api/services` 顯示背景探測結果，每輪完成後等 15 秒，單次探測超過 3 秒會顯示逾時 |
-| 模型一直等待掃描 | 檢查 `scanner` 日誌、病毒碼初始化結果及來源連線。來源恢復後更新索引，必要時從模型頁選「優先掃描」 |
-| GPU 任務持續排隊 | 確認 GPU 附加檔已載入、三個外部服務可達、共享目錄權限正確，並查看其他任務和已載入的 Ollama 模型 |
-| 網站無法寫入資料 | 執行 `stat -c '%u %g' var` 核對目錄擁有者。讓 `APP_UID` 和 `APP_GID` 符合部署所需的身分，預設皆為 1000，變更後重新建置 |
-| 管理員無法登入 | 確認 `ADMIN_PASSWORD` 非空，更新 `.env` 後重新執行 `./start.sh`。使用 HTTP 測試時，請確認未啟用僅供 HTTPS 的 Cookie |
+| The site is healthy but an engine is offline | `/api/health` only checks the site and database. **Service status** and `/api/services` report background probes. Each probe waits 15 seconds between checks and reports a timeout after 3 seconds |
+| A model is waiting for a scan | Check `scanner` logs, signature initialization and source connectivity. Refresh the index after reconnecting, then use **Prioritize scan** on the model page if needed |
+| GPU jobs stay queued | Check that the GPU overlay is active, all three services are reachable and the shared directories have the required permissions. Check other jobs and loaded Ollama models |
+| The web service cannot write data | Check ownership with `stat -c '%u %g' var`. Set `APP_UID` and `APP_GID` for the required identity and rebuild. Both default to 1000 |
+| Administrator sign-in fails | Check that `ADMIN_PASSWORD` is set and rerun `./start.sh` after editing `.env`. For local HTTP testing, check whether cookies are restricted to HTTPS |
 
-## 開發與測試
+## Development and testing
 
-從專案根目錄執行。在主機上開發請安裝 [Python 3.12](https://www.python.org/downloads/) 與 [pip](https://pip.pypa.io/en/stable/installation/)、[Node.js 22](https://nodejs.org/en/download)（22.12 以上）和 [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)。前端安裝請使用 `npm ci`，讓依賴與鎖定檔一致。
+Run these commands at the repository root. For local development, install [Python 3.12](https://www.python.org/downloads/) with [pip](https://pip.pypa.io/en/stable/installation/), [Node.js 22](https://nodejs.org/en/download) (22.12 or later) and [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm). Use `npm ci` to match the lockfile.
 
 ```bash
 python3.12 -m venv .venv
@@ -311,11 +311,11 @@ npm --prefix ui ci
 npm --prefix ui run build
 ```
 
-`npm --prefix ui run dev` 可啟動 Vite 開發伺服器。後端測試使用獨立的暫存 PostgreSQL 及模擬服務。瀏覽器測試需先啟動網站，並在開發機[安裝 Playwright 對應的 Chromium](https://playwright.dev/docs/browsers)。
+Run `npm --prefix ui run dev` for the Vite development server. Backend tests use a temporary PostgreSQL instance and simulated services. For browser tests, start the site and [install the matching Chromium build](https://playwright.dev/docs/browsers) on the development machine.
 
 ```bash
 ./ui/node_modules/.bin/playwright-core install chromium
 node tests/interface.mjs
 ```
 
-可用 `NEURALFORGE_URL` 指定測試網址，預設為 `http://127.0.0.1:8090/`。測試會在瀏覽器模擬一次服務查詢逾時。實機 GPU 訓練、顯示記憶體需求與 NAS 斷線復原仍需在部署環境驗證。
+Set `NEURALFORGE_URL` to target a different test site. The default is `http://127.0.0.1:8090/`. The browser test simulates a service query timeout. Verify real GPU training, VRAM requirements and NAS disconnect recovery in your deployment environment.
