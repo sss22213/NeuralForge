@@ -1,0 +1,76 @@
+name: model_webui
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        APP_UID: ${APP_UID:-1000}
+        APP_GID: ${APP_GID:-1000}
+    init: true
+    restart: unless-stopped
+    # Let Python run pgserver's shutdown hooks when Compose stops the web service.
+    stop_signal: SIGINT
+    stop_grace_period: 90s
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:${PORT:-8090}:8090"
+    volumes:
+      - ./var:/app/var
+    environment:
+      CLAM_HOST: scanner
+      CLAM_PORT: "3310"
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      HF_TOKEN: ${HF_TOKEN:-}
+      HUB_INVITE: ${HUB_INVITE:-}
+      HTTPS_ONLY: ${HTTPS_ONLY:-0}
+      HUB_MAX_GIB: ${HUB_MAX_GIB:-50}
+      CACHE_GIB: ${CACHE_GIB:-128}
+      HUB_WORKER: ${HUB_WORKER:-1}
+      DATABASE_URL: ${DATABASE_URL:-}
+      GPU_ENABLED: "0"
+      GPU_CHECK: ${GPU_CHECK:-1}
+      HERETIC_ROOT: /app/var/exchange/heretic
+      FORGE_WORK: /app/var/exchange/forge
+      FORGE_URL: ${FORGE_URL:-http://host.docker.internal:6003}
+      HERETIC_URL: ${HERETIC_URL:-http://host.docker.internal:8000}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_CONTAINER_URL: ${OLLAMA_CONTAINER_URL:-http://host.docker.internal:11434}
+      FORGE_OPENAI_URL: ${FORGE_OPENAI_URL:-}
+      FORGE_OPENAI_API_KEY: ${FORGE_OPENAI_API_KEY:-}
+      BEHAVIOR_JUDGE: ${BEHAVIOR_JUDGE:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/api/health',timeout=4).read()"]
+      interval: 15s
+      timeout: 6s
+      retries: 5
+      start_period: 20s
+  signatures:
+    image: clamav/clamav:stable
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        if [ ! -e /data/main.cvd ] && [ ! -e /data/main.cld ]; then
+          cp -an /var/lib/clamav/. /data/
+        fi
+    volumes:
+      - ./clamav-data:/data
+    restart: "no"
+  scanner:
+    image: clamav/clamav:stable
+    depends_on:
+      signatures:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    volumes:
+      - ./clamav-data:/var/lib/clamav
+    healthcheck:
+      test: ["CMD-SHELL", "clamdcheck.sh"]
+      interval: 10s
+      timeout: 8s
+      start_period: 6m
+      retries: 6

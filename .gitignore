@@ -1,0 +1,54 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+*.credentials
+.hub-id
+.netrc
+.npmrc
+compose.override.y*ml
+docker-compose.override.y*ml
+
+# Application state, mounted data, weights and local build artifacts
+/var/
+/media/
+/clamav-data/
+/backups/
+/releases/
+/.work/
+*.gguf
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.bin
+*.sqlite*
+*.dump
+*.bak
+*.log
+*.zip
+
+# Historical planning and local deployment records
+/docs/model-hub-*
+
+# Development tools
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.coverage
+node_modules/
+ui/dist/
+.vscode/
+.idea/
+.DS_Store

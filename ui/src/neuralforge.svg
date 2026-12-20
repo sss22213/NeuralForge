@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="forge" x1="4" y1="36" x2="34" y2="2" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#087a76"/>
+      <stop offset="1" stop-color="#14bda3"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="11" fill="url(#forge)"/>
+  <path d="M10 29V10l20 20V11" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10 31l7-7m13-15-7 7" stroke="#9ff9dd" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="10" cy="30" r="3.7" fill="#fff"/>
+  <circle cx="30" cy="10" r="3.7" fill="#fff"/>
+</svg>

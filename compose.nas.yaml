@@ -1,0 +1,11 @@
+services:
+  web:
+    environment:
+      NAS_ROOT: /mnt/models
+      NAS_SOURCE: ${NAS_SOURCE:?Set NAS_SOURCE to the mounted network share}
+      NAS_MARKER: ${NAS_MARKER:?Set NAS_MARKER to the expected .hub-id value}
+    volumes:
+      - type: bind
+        source: ${NAS_ROOT:?Set NAS_ROOT to the mounted model directory}
+        target: /mnt/models
+        bind: {create_host_path: false}

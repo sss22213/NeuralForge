@@ -1,0 +1,5 @@
+# Add only the selected host address. Keep the loopback binding in compose.yaml.
+services:
+  web:
+    ports:
+      - "${LAN_IP:?Set LAN_IP to the local network address}:${PORT:-8090}:8090"

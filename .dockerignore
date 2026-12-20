@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!requirements.txt
+!docker/
+!docker/entrypoint.py
+!hub/
+!hub/*.py
+!hub/schema.sql
+!ui/
+!ui/package*.json
+!ui/vite.config.js
+!ui/index.html
+!ui/src/
+!ui/src/**

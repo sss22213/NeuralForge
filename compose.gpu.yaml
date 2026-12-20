@@ -1,0 +1,25 @@
+# Opt-in bridge to the two existing GPU services. Never create missing host directories.
+services:
+  web:
+    environment:
+      GPU_ENABLED: ${GPU_ENABLED:-1}
+      FORGE_WORK: /bridge/forge
+      HERETIC_ROOT: /bridge/heretic
+    volumes:
+      - type: bind
+        source: ${FORGE_WORK:-./var/exchange/forge}/models
+        target: /bridge/forge/models
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${FORGE_WORK:-./var/exchange/forge}/datasets
+        target: /bridge/forge/datasets
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${FORGE_WORK:-./var/exchange/forge}/outputs
+        target: /bridge/forge/outputs
+        read_only: ${FORGE_OUTPUTS_READ_ONLY:-false}
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${HERETIC_ROOT:-./var/exchange/heretic}/outputs
+        target: /bridge/heretic/outputs
+        bind: {create_host_path: false}

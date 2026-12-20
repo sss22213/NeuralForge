@@ -1,0 +1,1881 @@
+{
+  "管理員設定": ["管理员设置", "Admin settings", "管理者設定"],
+  "管理模型來源與檔案的儲存位置": [
+    "管理模型来源与文件的保存位置",
+    "Manage model sources and file storage",
+    "モデルの取得元と保存先を管理します"
+  ],
+  "更新": ["更新", "Refresh", "更新"],
+  "模型來源": ["模型来源", "Model sources", "モデルの取得元"],
+  "上傳位置": ["上传位置", "Upload locations", "アップロード先"],
+  "儲存位置": ["保存位置", "Storage locations", "保存先"],
+  "新增位置": ["添加位置", "Add location", "保存先を追加"],
+  "新增來源": ["添加来源", "Add source", "取得元を追加"],
+  "掃描來源": ["扫描来源", "Scan source", "スキャン"],
+  "編輯來源": ["编辑来源", "Edit source", "取得元を編集"],
+  "移除來源": ["移除来源", "Remove source", "取得元を削除"],
+  "新增來源後即可瀏覽可匯入的模型。": [
+    "添加来源后即可浏览可导入的模型。",
+    "Add a source to browse models available for import.",
+    "取得元を追加すると、インポート可能なモデルを参照できます。"
+  ],
+  "預設": ["缺省", "Default", "既定"],
+  "可用 ": ["可用 ", "Free ", "空き容量 "],
+  "未設定": ["未设置", "Not configured", "未設定"],
+  "離線": ["脱机", "Offline", "オフライン"],
+  "設為預設": ["设为缺省", "Set as default", "既定に設定"],
+  "編輯位置": ["编辑位置", "Edit location", "保存先を編集"],
+  "移除位置": ["移除位置", "Remove location", "保存先を削除"],
+  "匯入與權限": ["导入与权限", "Imports and access", "インポートと権限"],
+  "掃描來源只會列出可辨識的模型。選擇匯入後，平台會複製檔案並檢查安全性，通過後存成你的私有版本。": [
+    "扫描来源只会列出可辨识的模型。选择导入后，平台会拷贝文件并检查安全性，通过后存成你的私有版本。",
+    "Scanning lists recognized models. Importing copies the files and checks them for threats before saving a private version.",
+    "スキャンで認識できたモデルを表示します。インポートするとファイルをコピーし、安全性の検査後に非公開で保存します。"
+  ],
+  "本機目錄位於": ["本机目录位于", "Local directory", "ローカルの保存先"],
+  "。8000 和 6003 讀取服務的 outputs 目錄，略過本站暫存的工作目錄。": [
+    "。8000 和 6003 读取服务的 outputs 目录，略过本站暂存的工作目录。",
+    ". Services on ports 8000 and 6003 use their outputs directories and skip temporary jobs created here.",
+    "。8000 と 6003 のサービスでは outputs 内を検索し、このサイトの一時作業フォルダーを除外します。"
+  ],
+  "Hugging Face 可指定模型 ID 和分支。": [
+    "Hugging Face 可指定模型 ID 和分支。",
+    "For Hugging Face, specify a model ID and branch.",
+    "Hugging Face ではモデル ID とブランチを指定します。"
+  ],
+  "已設定下載權杖。": [
+    "已设置下载权杖。",
+    "Download token configured.",
+    "ダウンロードトークン設定済み。"
+  ],
+  "尚未設定權杖，可下載公開模型。": [
+    "尚未设置权杖，可下载公开模型。",
+    "No token set. Public models are available.",
+    "トークン未設定。公開モデルをダウンロードできます。"
+  ],
+  "查看任務中心": ["查看任务中心", "View jobs", "ジョブを表示"],
+  "上傳規則": ["上传规则", "Upload rules", "アップロードのルール"],
+  "預設位置用於新模型庫、來源匯入及訓練產物。使用者可以另選線上的儲存位置。": [
+    "缺省位置用于新模型库、来源导入及训练产物。用户可以另选在线的保存位置。",
+    "New repositories, imports and training outputs use the default location. Users can select another online location.",
+    "新規リポジトリ、インポート、学習結果には既定の保存先を使用します。オンラインの保存先に変更できます。"
+  ],
+  "既有模型和新版本會沿用原位置。要搬移檔案，請到模型頁的「模型管理」。": [
+    "既有模型和新版本会沿用原位置。要搬移文件，请到模型页的「模型管理」。",
+    "Existing models and new versions keep their location. Use model management to move files.",
+    "既存モデルとその新バージョンは現在の保存先を使用します。移動はモデル管理から行えます。"
+  ],
+  "更換預設位置不會搬動或刪除檔案。同一磁碟上的目錄共用容量。": [
+    "更换缺省位置不会搬动或删除文件。同一磁盘上的目录共用容量。",
+    "Changing the default keeps all files in place. Folders on the same disk share capacity.",
+    "既定を変更してもファイルは移動・削除されません。同一ディスク上のフォルダーは容量を共有します。"
+  ],
+  "所有來源": ["所有来源", "All sources", "すべての取得元"],
+  "重新掃描": ["重新扫描", "Rescan", "再スキャン"],
+  "正在讀取模型清單…": [
+    "正在读取模型清单…",
+    "Loading models…",
+    "モデルを読み込み中…"
+  ],
+  "沒有找到相容模型": [
+    "没有找到兼容模型",
+    "No compatible models found",
+    "対応するモデルがありません"
+  ],
+  "請確認目錄中包含完整的 Safetensors、LoRA 或 GGUF 模型。": [
+    "请确认目录中包含完整的 Safetensors、LoRA 或 GGUF 模型。",
+    "Check that the folder contains a complete Safetensors, LoRA or GGUF model.",
+    "フォルダー内に Safetensors、LoRA、GGUF のいずれかのモデル一式があるか確認してください。"
+  ],
+  "搜尋名稱、格式或子目錄": [
+    "搜索名称、格式或子目录",
+    "Search name, format or folder",
+    "名前、形式、フォルダーで検索"
+  ],
+  "個模型": ["个模型", "models", "件のモデル"],
+  "檢視": ["查看", "View", "表示"],
+  "個檔案": ["个文件", "files", "ファイル"],
+  "匯入模型": ["导入模型", "Import model", "モデルをインポート"],
+  "編輯": ["编辑", "Edit", "編集"],
+  "新增": ["添加", "Add", "追加"],
+  "類型": ["类型", "Type", "種類"],
+  "顯示名稱": ["显示名称", "Display name", "表示名"],
+  "例如 中文語言模型": [
+    "例如 中文语言模型",
+    "e.g. Chinese language models",
+    "例：中国語モデル"
+  ],
+  "Hugging Face 模型 ID": [
+    "Hugging Face 模型 ID",
+    "Hugging Face model ID",
+    "Hugging Face モデル ID"
+  ],
+  "作者/模型名稱": ["作者/模型名称", "author/model-name", "作者/モデル名"],
+  "分支、標籤或提交版本": [
+    "分支、标签或提交版本",
+    "Branch, tag or commit",
+    "ブランチ、タグ、コミット"
+  ],
+  "相對子目錄": ["相对子目录", "Relative subfolder", "相対サブフォルダー"],
+  "例如 weights/2026": [
+    "例如 weights/2026",
+    "e.g. weights/2026",
+    "例：weights/2026"
+  ],
+  "留空使用根目錄": [
+    "留空使用根目录",
+    "Leave blank for root",
+    "空欄の場合はルートを使用"
+  ],
+  "儲存時會建立子目錄並檢查能否寫入。": [
+    "保存时会创建子目录并检查能否写入。",
+    "Saving creates the subfolder and checks write access.",
+    "保存時にサブフォルダーを作成し、書き込み権限を確認します。"
+  ],
+  "請先放入模型檔案。將掃描此目錄及其下四層。": [
+    "请先放入模型文件。将扫描此目录及其下四层。",
+    "Add model files first. The scan includes this folder and four levels below it.",
+    "先にモデルを配置してください。このフォルダーから下位 4 階層まで検索します。"
+  ],
+  "儲存設定": ["保存设置", "Save settings", "設定を保存"],
+  "匯入私有版本": ["导入私有版本", "Import privately", "非公開でインポート"],
+  "模型名稱": ["模型名称", "Model name", "モデル名"],
+  "版本": ["版本", "Version", "バージョン"],
+  "任務類型": ["任务类型", "Task", "タスク"],
+  "基底模型版本 ID": [
+    "基底模型版本 ID",
+    "Base model version ID",
+    "ベースモデルのバージョン ID"
+  ],
+  "用於核對合併底模": [
+    "用于核对合并底模",
+    "Used to verify the base model for merging",
+    "マージ時のベースモデル照合に使用"
+  ],
+  "授權條款": ["授权条款", "License", "ライセンス"],
+  "公開前須填寫": ["公开前须填写", "Required for publication", "公開前に必須"],
+  "確認匯入": ["确认导入", "Confirm import", "インポートを確定"],
+  "本機": ["本机", "Local", "ローカル"],
+  "異地 NAS": ["异地 NAS", "Remote NAS", "リモート NAS"],
+  "設定已儲存": ["设置已保存", "Settings saved", "設定を保存しました"],
+  "移除「": ["移除「", "Remove “", "「"],
+  "」設定？已匯入的版本和原始檔案都會保留。": [
+    "」设置？已导入的版本和源文件案都会保留。",
+    "”? Imported versions and original files will be kept.",
+    "」の設定を削除しますか？インポート済みのバージョンと元ファイルは保持されます。"
+  ],
+  "設定已移除": ["设置已移除", "Settings removed", "設定を削除しました"],
+  "預設上傳位置已更新": [
+    "缺省上传位置已更新",
+    "Default upload location updated",
+    "既定のアップロード先を更新しました"
+  ],
+  "文字生成": ["文本生成", "Text generation", "テキスト生成"],
+  "已加入匯入佇列": [
+    "已加入导入队列",
+    "Import queued",
+    "インポートを予約しました"
+  ],
+  "NeuralForge 首頁": ["NeuralForge 首页", "NeuralForge home", "NeuralForge ホーム"],
+  "管理設定": ["管理设置", "Admin", "管理"],
+  "通知": ["通知", "Notifications", "通知"],
+  "作者頁": ["作者页", "Profile", "作者ページ"],
+  "儲存空間": ["保存空间", "Storage", "ストレージ"],
+  "登出": ["注销", "Sign out", "ログアウト"],
+  "登入": ["登录", "Sign in", "ログイン"],
+  "上傳模型": ["上传模型", "Upload model", "アップロード"],
+  "請先登入": ["请先登录", "Please sign in", "ログインしてください"],
+  "登入 NeuralForge": [
+    "登录 NeuralForge",
+    "Sign in to NeuralForge",
+    "NeuralForge にログイン"
+  ],
+  "僅限管理員使用": ["仅限管理员使用", "Administrators only", "管理者専用です"],
+  "返回模型探索": ["返回模型探索", "Back to Explore", "モデル探索に戻る"],
+  "帳號": ["帐号", "Username", "ユーザー名"],
+  "小寫英文、數字、底線或連字號": [
+    "小写英文、数字、底线或连字号",
+    "Lowercase letters, digits, _ or -",
+    "半角英小文字、数字、_ または -"
+  ],
+  "密碼": ["密码", "Password", "パスワード"],
+  "至少 8 個字元": ["至少 8 个字符", "At least 8 characters", "8 文字以上"],
+  "邀請碼": ["邀请码", "Invite code", "招待コード"],
+  "建立帳號": ["创建帐号", "Create account", "アカウント作成"],
+  "還沒有帳號？立即註冊": [
+    "还没有帐号？立即注册",
+    "New here? Create an account",
+    "新規登録はこちら"
+  ],
+  "已有帳號？登入": [
+    "已有帐号？登录",
+    "Already registered? Sign in",
+    "アカウントをお持ちの方はログイン"
+  ],
+  "目前沒有新通知。": [
+    "目前没有新通知。",
+    "No new notifications.",
+    "新しい通知はありません。"
+  ],
+  "離線或識別不符": [
+    "脱机或识别不符",
+    "Offline or ID mismatch",
+    "オフラインまたは識別情報が不一致"
+  ],
+  "探索模型": ["探索模型", "Explore", "モデル探索"],
+  "我的模型": ["我的模型", "My models", "マイモデル"],
+  "任務中心": ["任务中心", "Jobs", "ジョブ"],
+  "訓練資料": ["训练数据", "Training data", "学習データ"],
+  "收藏合輯": ["收藏合辑", "Collections", "コレクション"],
+  "站內通知": ["站内通知", "Notifications", "通知"],
+  "已登入 ": ["已登录 ", "Signed in as ", "ログインしました　 "],
+  "探索、分享模型，從這裡開始你的下一次訓練。": [
+    "探索、分享模型，从这里开始你的下一次训练。",
+    "Explore and share models, then start your next training run.",
+    "モデルを探して共有し、次の学習を始めましょう。"
+  ],
+  "管理你的模型、檔案與版本。": [
+    "管理你的模型、文件与版本。",
+    "Manage your models, files and versions.",
+    "モデル、ファイル、バージョンを管理します。"
+  ],
+  "取消追蹤": ["取消追踪", "Unfollow", "フォロー解除"],
+  "追蹤作者": ["追踪作者", "Follow author", "作者をフォロー"],
+  "搜尋模型、作者或標籤…": [
+    "搜索模型、作者或标签…",
+    "Search models, authors or tags…",
+    "モデル、作者、タグで検索…"
+  ],
+  "搜尋模型": ["搜索模型", "Search models", "モデルを検索"],
+  "篩選條件": ["筛选条件", "Filters", "絞り込み"],
+  "清除全部": ["清除全部", "Clear all", "すべて解除"],
+  "可試聊": ["可试聊", "Chat available", "チャット可能"],
+  "篩選": ["筛选", "Filter", "絞り込み"],
+  "搜尋結果": ["搜索结果", "Search results", "検索結果"],
+  "模型列表": ["模型列表", "Models", "モデル一覧"],
+  "所有模型": ["所有模型", "All models", "すべてのモデル"],
+  "排序方式": ["排序方式", "Sort by", "並べ替え"],
+  "最近更新": ["最近更新", "Recently updated", "更新順"],
+  "近七日熱門": ["近七日热门", "Trending this week", "今週の人気"],
+  "下載最多": ["下载最多", "Most downloaded", "ダウンロード順"],
+  "最多人讚": ["最多人赞", "Most liked", "いいね順"],
+  "網格": ["网格", "Grid", "グリッド"],
+  "列表": ["列表", "List", "リスト"],
+  "載入模型中…": ["加载模型中…", "Loading models…", "モデルを読み込み中…"],
+  "找不到符合的模型": [
+    "找不到符合的模型",
+    "No matching models",
+    "一致するモデルがありません"
+  ],
+  "還沒有模型": ["还没有模型", "No models yet", "まだモデルがありません"],
+  "清除搜尋與篩選": [
+    "清除搜索与筛选",
+    "Clear search and filters",
+    "検索と絞り込みを解除"
+  ],
+  "上傳第一個模型": [
+    "上传第一个模型",
+    "Upload your first model",
+    "最初のモデルをアップロード"
+  ],
+  "按讚": ["按赞", "Like", "いいね"],
+  "試聊": ["试聊", "Chat", "チャット"],
+  "檔案已檢查 · 行為": [
+    "文件已检查 · 行为",
+    "Files checked · Behavior ",
+    "ファイル検査済み · 挙動 "
+  ],
+  "下載請求": ["下载请求", "Download requests", "ダウンロード要求"],
+  "模型格式": ["模型格式", "Format", "モデル形式"],
+  "語言": ["语言", "Language", "言語"],
+  "基底模型": ["基底模型", "Base model", "ベースモデル"],
+  "讀取中…": ["读取中…", "Loading…", "読み込み中…"],
+  "返回探索": ["返回探索", "Back to Explore", "探索に戻る"],
+  "模型探索": ["模型探索", "Explore models", "モデル探索"],
+  "已收藏": ["已收藏", "Saved", "保存済み"],
+  "收藏": ["收藏", "Bookmark", "保存"],
+  "合輯": ["合辑", "Collection", "コレクション"],
+  "取消訂閱": ["取消订阅", "Unsubscribe", "通知を解除"],
+  "訂閱更新": ["订阅更新", "Subscribe", "更新を購読"],
+  "下載整版": ["下载整版", "Download all", "一括ダウンロード"],
+  "未設定授權": ["未设置授权", "No license set", "ライセンス未設定"],
+  "公開": ["公开", "Public", "公開"],
+  "私有": ["私有", "Private", "非公開"],
+  "切換版本": ["切换版本", "Switch version", "バージョン切り替え"],
+  "檔案清單": ["文件清单", "Files", "ファイル一覧"],
+  "版本下載網址": ["版本下载网址", "Version download URL", "ダウンロード URL"],
+  "下載": ["下载", "Download", "ダウンロード"],
+  "版本歷史": ["版本历史", "Version history", "バージョン履歴"],
+  "還原此版本為新版": [
+    "还原此版本为新版",
+    "Restore as new version",
+    "新しいバージョンとして復元"
+  ],
+  "檔案安全": ["文件安全", "File safety", "ファイルの安全性"],
+  "未偵測到惡意特徵 ·": [
+    "未侦测到恶意特征 ·",
+    "No threats detected ·",
+    "脅威の検出なし ·"
+  ],
+  "模型行為": ["模型行为", "Model behavior", "モデルの挙動"],
+  "掃描結果僅供參考，不影響上架、排序或模型操作。有限測試無法保證模型無害。": [
+    "扫描结果仅供参考，不影响上架、排序或模型操作。有限测试无法保证模型无害。",
+    "Results are informational only. They do not affect publication, ranking or use. Limited tests cannot guarantee safety.",
+    "結果は参考情報です。公開、順位、利用には影響しません。限られたテストで安全性を保証することはできません。"
+  ],
+  "對照": ["对照", "Control", "対照"],
+  "拒答 ": ["拒答 ", "Refusals ", "回答拒否 "],
+  "命中 ": ["命中 ", "Hits ", "該当 "],
+  "低信心": ["低信心", "Low confidence", "信頼度低"],
+  "· 未評分": ["· 未评分", "· Not rated", "· 未評価"],
+  "討論 ·": ["讨论 ·", "Discussion ·", "ディスカッション ·"],
+  "還沒有留言，分享你的測試心得吧。": [
+    "还没有留言，分享你的测试心得吧。",
+    "No comments yet. Share your test results.",
+    "まだコメントがありません。テスト結果を共有しましょう。"
+  ],
+  "原留言已移除": [
+    "原留言已移除",
+    "Original comment removed",
+    "元のコメントは削除されました"
+  ],
+  "回覆": ["回复", "Reply", "返信"],
+  "刪除": ["删除", "Delete", "削除"],
+  "回覆 @": ["回复 @", "Reply to @", "返信先 @"],
+  "寫下留言，也可以 @ 提及其他作者": [
+    "写下留言，也可以 @ 提及其他作者",
+    "Leave a comment or mention an author with @",
+    "コメントを入力。@ で作者を指定できます"
+  ],
+  "送出留言": ["送出留言", "Post comment", "投稿"],
+  "版本資訊": ["版本信息", "Version details", "バージョン情報"],
+  "複製版本 ID": ["拷贝版本 ID", "Copy version ID", "バージョン ID をコピー"],
+  "更新日期": ["更新日期", "Updated", "更新日"],
+  "總大小": ["总大小", "Total size", "合計サイズ"],
+  "參數量": ["参数量", "Parameters", "パラメーター数"],
+  "精度": ["精度", "Precision", "精度"],
+  "量化": ["量化", "Quantization", "量子化"],
+  "硬體": ["硬件", "Hardware", "ハードウェア"],
+  "來源關係": ["来源关系", "Derived from", "派生元"],
+  "標籤": ["标签", "Tags", "タグ"],
+  "評測": ["评测", "Evaluation", "評価"],
+  "基底 ·": ["基底 ·", "Base ·", "ベース ·"],
+  "訓練與生成": ["训练与生成", "Train & generate", "学習と生成"],
+  "模型管理": ["模型管理", "Manage model", "モデル管理"],
+  "編輯模型資訊": ["编辑模型信息", "Edit model details", "モデル情報を編集"],
+  "建立新版本": ["创建新版本", "New version", "新規バージョン"],
+  "整個模型庫轉私有": [
+    "整个模型库转私有",
+    "Make repository private",
+    "リポジトリ全体を非公開"
+  ],
+  "公開此版本": ["公开此版本", "Publish version", "このバージョンを公開"],
+  "目前儲存於": ["目前保存于", "Stored in", "現在の保存先"],
+  "選擇搬移目的地": ["选择搬移目的地", "Choose destination", "移動先を選択"],
+  "搬移模型庫": ["搬移模型库", "Move repository", "リポジトリを移動"],
+  "移除此版本": ["移除此版本", "Remove version", "バージョンを削除"],
+  "加入合輯": ["加入合辑", "Add to collection", "コレクションに追加"],
+  "建立新合輯": ["创建新合辑", "New collection", "新規コレクション"],
+  "例如 Apache-2.0": ["例如 Apache-2.0", "e.g. Apache-2.0", "例：Apache-2.0"],
+  "模型卡": ["模型卡", "Model card", "モデルカード"],
+  "版本說明": ["版本说明", "Release notes", "変更内容"],
+  "儲存模型資訊": ["保存模型信息", "Save model details", "モデル情報を保存"],
+  "取消": ["取消", "Cancel", "キャンセル"],
+  "確認有權分享這": [
+    "确认有权分享这",
+    "Confirm your right to share these",
+    "共有権限を確認してください。対象は"
+  ],
+  "個檔案。模型卡、檔案、版本及掃描摘要都將公開。": [
+    "个文件。模型卡、文件、版本及扫描摘要都将公开。",
+    "files. The model card, files, version and scan summary will be public.",
+    "ファイルです。モデルカード、ファイル、バージョン、検査概要を公開します。"
+  ],
+  "授權 ·": ["授权 ·", "License ·", "ライセンス ·"],
+  "請先設定": ["请先设置", "Set a license first", "先に設定してください"],
+  "確認公開": ["确认公开", "Confirm publication", "公開を確定"],
+  "檔案": ["文件", "Files", "ファイル"],
+  "安全報告": ["安全报告", "Safety report", "安全性レポート"],
+  "討論": ["讨论", "Discussion", "議論"],
+  "已儲存模型卡": [
+    "已保存模型卡",
+    "Model card saved",
+    "モデルカードを保存しました"
+  ],
+  "將整個模型庫轉為私有？所有公開版本、討論與合輯引用都會隱藏。": [
+    "将整个模型库转为私有？所有公开版本、讨论与合辑引用都会隐藏。",
+    "Make this repository private? Public versions, discussions and collection references will be hidden.",
+    "非公開にしますか？すべての公開バージョン、議論、コレクション内の参照が非表示になります。"
+  ],
+  "可見性已更新": [
+    "可见性已更新",
+    "Visibility updated",
+    "公開設定を変更しました"
+  ],
+  "編輯留言": ["编辑留言", "Edit comment", "コメントを編集"],
+  "刪除此留言？": [
+    "删除此留言？",
+    "Delete comment?",
+    "コメントを削除しますか？"
+  ],
+  "新合輯名稱": ["新合辑名称", "New collection name", "新しいコレクション名"],
+  "已加入合輯": [
+    "已加入合辑",
+    "Added to collection",
+    "コレクションに追加しました"
+  ],
+  "已複製": ["已拷贝", "Copied", "コピーしました"],
+  "請複製以下內容": [
+    "请拷贝以下内容",
+    "Copy the text below",
+    "次の内容をコピーしてください"
+  ],
+  "將整個模型庫搬移至 ": [
+    "将整个模型库搬移至 ",
+    "Move repository to ",
+    "リポジトリの移動先は "
+  ],
+  "？原始副本將保留。": [
+    "？原始副本将保留。",
+    "? Original copies will be retained.",
+    " でよろしいですか？元のコピーは保持されます。"
+  ],
+  "輸入還原後的新版本名稱": [
+    "输入还原后的新版本名称",
+    "New version name after restoring",
+    "復元後のバージョン名"
+  ],
+  "確定移除此版本？將停止提供此版本的下載與討論。": [
+    "确定移除此版本？将停止提供此版本的下载与讨论。",
+    "Remove this version? Its downloads and discussion will become unavailable.",
+    "このバージョンを削除しますか？ダウンロードと議論は利用できなくなります。"
+  ],
+  " · 預設": [" · 缺省", " · Default", " · 既定"],
+  "（未連線）": ["（未连接）", " (offline)", "（未接続）"],
+  "建立合輯": ["创建合辑", "Create collection", "コレクションを作成"],
+  "儲存": ["保存", "Save", "保存"],
+  "刪除合輯": ["删除合辑", "Delete collection", "コレクションを削除"],
+  "從模型頁選擇「合輯」即可加入模型。": [
+    "从模型页选择「合辑」即可加入模型。",
+    "Use Collection on a model page to add a model.",
+    "モデルページの「コレクション」からモデルを追加できます。"
+  ],
+  "備註": ["备注", "Notes", "メモ"],
+  "排序（小到大）": ["排序（小到大）", "Order (ascending)", "順序（昇順）"],
+  "我的收藏 ·": ["我的收藏 ·", "My bookmarks ·", "ブックマーク ·"],
+  "在公開模型頁選取「收藏」，方便日後查看。": [
+    "在公开模型页选取「收藏」，方便日后查看。",
+    "Bookmark public models to find them here later.",
+    "公開モデルのページで「保存」を選択すると、ここに表示されます。"
+  ],
+  "確定移除？": ["确定移除？", "Confirm removal?", "削除しますか？"],
+  "已更新合輯": [
+    "已更新合辑",
+    "Collection updated",
+    "コレクションを更新しました"
+  ],
+  "預設私有": ["缺省私有", "Private by default", "初期設定は非公開"],
+  "例如 MIT 或自訂授權": [
+    "例如 MIT 或自订授权",
+    "e.g. MIT or a custom license",
+    "例：MIT または独自ライセンス"
+  ],
+  "以逗號分隔": ["以逗号分隔", "Separate with commas", "カンマ区切り"],
+  "模型卡 · Markdown": [
+    "模型卡 · Markdown",
+    "Model card · Markdown",
+    "モデルカード · Markdown"
+  ],
+  "第一行將顯示在探索頁。請說明用途、用法與限制。": [
+    "第一行将显示在探索页。请说明用途、用法与限制。",
+    "The first line appears in Explore. Describe intended uses, instructions and limitations.",
+    "先頭行が探索ページに表示されます。用途、使い方、制限を記載してください。"
+  ],
+  "來源、硬體與版本資訊": [
+    "来源、硬件与版本信息",
+    "Source, hardware and version",
+    "派生元、ハードウェア、バージョン"
+  ],
+  "基底模型名稱或版本 ID": [
+    "基底模型名称或版本 ID",
+    "Base model name or version ID",
+    "ベースモデル名またはバージョン ID"
+  ],
+  "衍生關係": ["衍生关系", "Relationship to base", "派生関係"],
+  "量化方式": ["量化方式", "Quantization method", "量子化方式"],
+  "硬體需求": ["硬件需求", "Hardware requirements", "必要なハードウェア"],
+  "評測結果": ["评测结果", "Evaluation results", "評価結果"],
+  "拖放多個檔案至此，或選取完整目錄": [
+    "拖放多个文件至此，或选取完整目录",
+    "Drop files here or select a folder",
+    "ファイルをドロップするかフォルダーを選択"
+  ],
+  "選取檔案": ["选取文件", "Select files", "ファイル選択"],
+  "選取目錄": ["选取目录", "Select folder", "フォルダー選択"],
+  "64 MiB 分段續傳 · 預設單檔上限 50 GiB": [
+    "64 MiB 分段续传 · 缺省单档上限 50 GiB",
+    "Resumable 64 MiB chunks · Default limit 50 GiB per file",
+    "64 MiB 単位で再開可能 · 既定の上限は 1 ファイル 50 GiB"
+  ],
+  "個檔案 ·": ["个文件 ·", "files ·", "ファイル ·"],
+  "繼續上傳": ["继续上传", "Resume upload", "アップロード再開"],
+  "上傳並檢查檔案": [
+    "上传并检查文件",
+    "Upload and scan",
+    "アップロードして検査"
+  ],
+  "暫停 ·": ["暂停 ·", "Pause ·", "一時停止 ·"],
+  "上傳草稿": ["上传草稿", "Upload drafts", "アップロードの下書き"],
+  "尚無草稿。中斷後可回到這裡續傳。": [
+    "尚无草稿。中断后可回到这里续传。",
+    "No drafts. You can resume interrupted uploads here.",
+    "下書きはありません。中断したアップロードはここで再開できます。"
+  ],
+  "續傳": ["续传", "Resume", "再開"],
+  "查看進度": ["查看进度", "View progress", "進捗を確認"],
+  "上傳前確認": ["上传前确认", "Before uploading", "アップロード前の確認"],
+  "Safetensors 需附 config.json 和完整權重。訓練需要分詞器。": [
+    "Safetensors 需附 config.json 和完整权重。训练需要分词器。",
+    "Safetensors requires config.json and all weights. Include a tokenizer for training.",
+    "Safetensors には config.json と重み一式が必要です。学習にはトークナイザーも必要です。"
+  ],
+  "LoRA 需附 adapter_config.json 和 adapter_model.safetensors。合併時會核對指定的基底版本 ID。": [
+    "LoRA 需附 adapter_config.json 和 adapter_model.safetensors。合并时会核对指定的基底版本 ID。",
+    "LoRA requires adapter_config.json and adapter_model.safetensors. The base version ID is verified when merging.",
+    "LoRA には adapter_config.json と adapter_model.safetensors が必要です。マージ時にベースのバージョン ID を照合します。"
+  ],
+  "同名模型沿用原有儲存位置。檔案檢查通過後，只有你能看到新版，可在模型頁選擇公開。": [
+    "同名模型沿用原有保存位置。文件检查通过后，只有你能看到新版，可在模型页选择公开。",
+    "Models with the same name keep their storage location. New versions are private after scanning. Publish them from the model page.",
+    "同名のモデルは元の保存先を使用します。検査後は本人のみ閲覧でき、モデルページから公開できます。"
+  ],
+  "繁體中文": ["繁体中文", "Traditional Chinese", "繁体字中国語"],
+  "請重新選擇原始檔案。已傳完的分段會自動略過。": [
+    "请重新选择源文件案。已传完的分段会自动略过。",
+    "Reselect the original files. Completed chunks will be skipped.",
+    "元のファイルを再選択してください。送信済み部分はスキップします。"
+  ],
+  "確定刪除草稿及已上傳的分段？": [
+    "确定删除草稿及已上传的分段？",
+    "Delete the draft and uploaded chunks?",
+    "下書きと送信済み部分を削除しますか？"
+  ],
+  "請選擇模型檔案": [
+    "请选择模型文件",
+    "Select model files",
+    "モデルファイルを選択してください"
+  ],
+  "請選擇與原始清單相同的檔案": [
+    "请选择与原始清单相同的文件",
+    "Select the same files as before",
+    "元の一覧と同じファイルを選択してください"
+  ],
+  "已暫停，進度已保留": [
+    "已暂停，进度已保留",
+    "Paused. Progress saved.",
+    "一時停止しました。進捗は保存済みです。"
+  ],
+  "校驗與傳送 ": ["校验与发送 ", "Verifying and uploading ", "検証・送信中 "],
+  "已送出檔案檢查": [
+    "已送出文件检查",
+    "Files submitted for scanning",
+    "ファイル検査を依頼しました"
+  ],
+  "私人資料集": ["私人数据集", "Private datasets", "非公開データセット"],
+  "尚未加入資料集。": [
+    "尚未加入数据集。",
+    "No datasets yet.",
+    "データセットはまだありません。"
+  ],
+  "生成": ["生成", "Generated", "生成"],
+  "上傳": ["上传", "Uploaded", "アップロード"],
+  "筆 ·": ["笔 ·", "rows ·", "件 ·"],
+  "新增資料集": ["添加数据集", "Add dataset", "データセットを追加"],
+  "資料集名稱": ["数据集名称", "Dataset name", "データセット名"],
+  "預設使用檔名": [
+    "缺省使用文件名",
+    "Defaults to file name",
+    "既定はファイル名"
+  ],
+  "JSONL 檔案 · 最大 128 MiB": [
+    "JSONL 文件 · 最大 128 MiB",
+    "JSONL file · Up to 128 MiB",
+    "JSONL ファイル · 最大 128 MiB"
+  ],
+  "每行一筆對話，例如": [
+    "每行一笔对话，例如",
+    "One conversation per line, for example",
+    "1 行に 1 会話を記載します。例"
+  ],
+  "{\"messages\":[{\"role\":\"user\",\"content\":\"早安\"},{\"role\":\"assistant\",\"content\":\"早安，你好！\"}]}": [
+    "{\"messages\":[{\"role\":\"user\",\"content\":\"早安\"},{\"role\":\"assistant\",\"content\":\"早安，你好！\"}]}",
+    "{\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"},{\"role\":\"assistant\",\"content\":\"Good morning!\"}]}",
+    "{\"messages\":[{\"role\":\"user\",\"content\":\"おはよう\"},{\"role\":\"assistant\",\"content\":\"おはようございます！\"}]}"
+  ],
+  "加入資料": ["加入数据", "Add data", "データを追加"],
+  "目前沒有任務": ["目前没有任务", "No jobs yet", "ジョブはまだありません"],
+  "選擇模型": ["选择模型", "Select model", "モデルを選択"],
+  "· 第": ["· 第", "· Attempt", "· 第"],
+  "次": ["次", "", "回"],
+  "查看模型": ["查看模型", "View model", "モデルを表示"],
+  "查看資料集": ["查看数据集", "View dataset", "データセットを表示"],
+  "檔案掃描與回存中": [
+    "文件扫描与回存中",
+    "Scanning and saving",
+    "検査・保存中"
+  ],
+  "取消中": ["取消中", "Cancelling", "キャンセル中"],
+  "停止匯入": ["停止导入", "Stop import", "インポートを停止"],
+  "回到來源設定": ["回到来源设置", "Back to sources", "取得元設定に戻る"],
+  "測試進度": ["测试进度", "Test progress", "テスト進捗"],
+  "預覽生成內容 ·": [
+    "预览生成内容 ·",
+    "Generated preview ·",
+    "生成内容のプレビュー ·"
+  ],
+  "筆": ["笔", "rows", "件"],
+  "確認樣本並組建訓練資料": [
+    "确认样本并组建训练数据",
+    "Confirm samples and build training data",
+    "サンプルを確認して学習データを作成"
+  ],
+  "參數與日誌": ["参数与日志", "Parameters and logs", "パラメーターとログ"],
+  "處理上傳草稿": [
+    "处理上传草稿",
+    "Manage upload draft",
+    "アップロードの下書きを管理"
+  ],
+  "重試回存": ["重试回存", "Retry save", "保存を再試行"],
+  "重試": ["重试", "Retry", "再試行"],
+  "取消任務": ["取消任务", "Cancel job", "ジョブをキャンセル"],
+  "新增任務": ["添加任务", "New job", "新規ジョブ"],
+  "管理員尚未啟用 GPU 派工。": [
+    "管理员尚未激活 GPU 派工。",
+    "GPU dispatch is disabled by the administrator.",
+    "管理者が GPU ジョブの割り当てを有効にしていません。"
+  ],
+  "選取資料集": ["选取数据集", "Select a dataset", "データセットを選択"],
+  "管理資料集": ["管理数据集", "Manage datasets", "データセット管理"],
+  "提示詞": ["提示词", "Prompt", "プロンプト"],
+  "輸出格式": ["输出格式", "Output format", "出力形式"],
+  "完整模型": ["完整模型", "Full model", "完全なモデル"],
+  "評測項目": ["评测项目", "Benchmark", "ベンチマーク"],
+  "樣本數": ["样本数", "Samples", "サンプル数"],
+  "訓練步數": ["训练步数", "Training steps", "学習ステップ数"],
+  "試驗次數": ["试验次数", "Trials", "試行回数"],
+  "LoRA 秩": ["LoRA 秩", "LoRA rank", "LoRA ランク"],
+  "批次大小": ["批量大小", "Batch size", "バッチサイズ"],
+  "序列長度": ["串行长度", "Sequence length", "系列長"],
+  "學習率": ["学习率", "Learning rate", "学習率"],
+  "4-bit 載入": ["4-bit 加载", "Load in 4-bit", "4 ビットで読み込む"],
+  "產物位置": ["产物位置", "Output location", "出力先"],
+  "僅產生行為報告，不影響模型的使用。": [
+    "仅产生行为报告，不影响模型的使用。",
+    "Behavior scans only produce a report and do not restrict model use.",
+    "挙動レポートのみを作成します。モデルの利用には影響しません。"
+  ],
+  "加入佇列": ["加入队列", "Queue job", "キューに追加"],
+  "此版本目前僅可下載。訓練需要完整 Safetensors 模型與分詞器，合併需要可存取的基底版本。": [
+    "此版本目前仅可下载。训练需要完整 Safetensors 模型与分词器，合并需要可访问的基底版本。",
+    "Download only. Training requires a full Safetensors model and tokenizer. Merging requires access to the base version.",
+    "ダウンロード専用です。学習には Safetensors 一式とトークナイザー、マージにはベースへのアクセスが必要です。"
+  ],
+  "從模型頁選取「訓練與生成」，使用指定版本建立任務。": [
+    "从模型页选取「训练与生成」，使用指定版本创建任务。",
+    "Choose Train & generate on a model page to create a job for that version.",
+    "モデルページの「学習と生成」で、そのバージョンのジョブを作成できます。"
+  ],
+  "探索其他模型": ["探索其他模型", "Explore more models", "他のモデルを探す"],
+  "已加入佇列": ["已加入队列", "Job queued", "キューに追加しました"],
+  "已加入訓練資料": [
+    "已加入训练数据",
+    "Added to training data",
+    "学習データに追加しました"
+  ],
+  "連線失敗": ["连接失败", "Connection failed", "接続に失敗しました"],
+  "連線逾時，請確認服務狀態": [
+    "连接逾时，请确认服务状态",
+    "Request timed out. Check service status.",
+    "タイムアウトしました。サービスの状態を確認してください。"
+  ],
+  "剛剛": ["刚刚", "Just now", "たった今"],
+  "掃描與儲存": ["扫描与保存", "Scan and save", "検査と保存"],
+  "來源匯入": ["来源导入", "Import from source", "取得元からインポート"],
+  "搬移模型": ["搬移模型", "Move model", "モデル移動"],
+  "還原版本": ["还原版本", "Restore version", "バージョン復元"],
+  "LoRA 微調": ["LoRA 微调", "LoRA fine-tuning", "LoRA 微調整"],
+  "Heretic 模型處理": [
+    "Heretic 模型处理",
+    "Heretic processing",
+    "Heretic モデル処理"
+  ],
+  "生成訓練資料": ["生成训练数据", "Generate training data", "学習データ生成"],
+  "組建訓練資料": ["组建训练数据", "Build training data", "学習データ作成"],
+  "合併 LoRA": ["合并 LoRA", "Merge LoRA", "LoRA マージ"],
+  "匯入 Ollama": ["导入 Ollama", "Import into Ollama", "Ollama にインポート"],
+  "能力評測": ["能力评测", "Evaluation", "性能評価"],
+  "模型行為掃描": ["模型行为扫描", "Behavior scan", "挙動検査"],
+  "生成試聊": ["生成试聊", "Chat", "チャット"],
+  "等待儲存空間": ["等待保存空间", "Waiting for storage", "ストレージ待機中"],
+  "排隊中": ["排队中", "Queued", "待機中"],
+  "準備檔案": ["准备文件", "Preparing files", "ファイル準備中"],
+  "等待 GPU": ["等待 GPU", "Waiting for GPU", "GPU 待機中"],
+  "派送中": ["派送中", "Dispatching", "割り当て中"],
+  "執行中": ["运行中", "Running", "実行中"],
+  "核對中": ["核对中", "Verifying", "照合中"],
+  "檔案檢查與回存": ["文件检查与回存", "Scanning and saving", "検査・保存中"],
+  "待回存": ["待回存", "Waiting to save", "保存待機中"],
+  "已完成": ["已完成", "Completed", "完了"],
+  "失敗": ["失败", "Failed", "失敗"],
+  "已取消": ["已取消", "Cancelled", "キャンセル済み"],
+  "已加入": ["已加入", "Added", "追加しました"],
+  "就緒": ["就绪", "Ready", "準備完了"],
+  "忙碌": ["忙碌", "Busy", "使用中"],
+  "逾時": ["逾时", "Timed out", "タイムアウト"],
+  "尚未就緒": ["尚未就绪", "Not ready", "準備未完了"],
+  "未啟用": ["未激活", "Disabled", "無効"],
+  "檢查中": ["检查中", "Checking", "確認中"],
+  "切換為白色主題": [
+    "切换为白色主题",
+    "Switch to light theme",
+    "ライトテーマに切り替え"
+  ],
+  "切換為黑色主題": [
+    "切换为黑色主题",
+    "Switch to dark theme",
+    "ダークテーマに切り替え"
+  ],
+  "服務狀態": ["服务状态", "Service status", "サービス状態"],
+  "已連線": ["已连接", "connected", "接続中"],
+  "介面語言": ["接口语言", "Interface language", "表示言語"],
+  "關閉": ["关闭", "Close", "閉じる"],
+  "無法取得最新狀態，正在重試。": [
+    "无法取得最新状态，正在重试。",
+    "Status unavailable. Retrying…",
+    "状態を取得できません。再試行中…"
+  ],
+  "每 15 秒自動檢查": [
+    "每 15 秒自动检查",
+    "Checked every 15 seconds",
+    "15 秒ごとに自動確認"
+  ],
+  "重新檢查": ["重新检查", "Check now", "再確認"],
+  "本機模型目錄": ["本机模型目录", "Local model folder", "ローカルモデル"],
+  "Heretic 訓練成果": [
+    "Heretic 训练成果",
+    "Heretic outputs",
+    "Heretic 学習結果"
+  ],
+  "LoRA Forge 訓練成果": [
+    "LoRA Forge 训练成果",
+    "LoRA Forge outputs",
+    "LoRA Forge 学習結果"
+  ],
+  "帳號或密碼不正確": [
+    "帐号或密码不正确",
+    "Incorrect username or password",
+    "ユーザー名またはパスワードが違います"
+  ],
+  "保留名稱": ["保留名称", "Reserved name", "予約済みの名前です"],
+  "名稱已使用": [
+    "名称已使用",
+    "Name already taken",
+    "この名前は使用されています"
+  ],
+  "邀請碼不正確": [
+    "邀请码不正确",
+    "Invalid invite code",
+    "招待コードが違います"
+  ],
+  "請稍後再試": ["请稍后再试", "Try again later", "後でもう一度お試しください"],
+  "儲存位置無法使用，請確認連線與容量": [
+    "保存位置无法使用，请确认连接与容量",
+    "Storage unavailable. Check connectivity and free space.",
+    "保存先に接続できません。接続と空き容量を確認してください。"
+  ],
+  "找不到資源": ["找不到资源", "Resource not found", "リソースがありません"],
+  "無法確認服務健康狀態": [
+    "无法确认服务健康状态",
+    "Unable to verify service health",
+    "サービス状態を確認できません"
+  ],
+  "GPU 或服務使用中": [
+    "GPU 或服务使用中",
+    "GPU or service busy",
+    "GPU またはサービスが使用中です"
+  ],
+  "暫時無法確認上游，等待重連": [
+    "暂时无法确认上游，等待重连",
+    "Waiting to reconnect to the service",
+    "サービスへの再接続を待機中"
+  ],
+  "服務異常，請查看站台日誌": [
+    "服务异常，请查看站台日志",
+    "Service error. Check the server logs.",
+    "サービスエラー。ログを確認してください。"
+  ],
+  "檔案、磁碟、掃描服務或掛載無法使用": [
+    "文件、磁盘、扫描服务或挂载无法使用",
+    "File, disk, scanner or mount unavailable",
+    "ファイル、ディスク、検査サービスまたはマウントを利用できません"
+  ],
+  "Hugging Face 連線逾時": [
+    "Hugging Face 连接逾时",
+    "Hugging Face request timed out",
+    "Hugging Face への接続がタイムアウトしました"
+  ],
+  "讀取 Hugging Face 清單失敗，請確認連線、模型及版本": [
+    "读取 Hugging Face 清单失败，请确认连接、模型及版本",
+    "Could not list Hugging Face files. Check connectivity, model ID and revision.",
+    "Hugging Face の一覧を取得できません。接続、モデル ID、バージョンを確認してください。"
+  ],
+  "來源掃描逾時": [
+    "来源扫描逾时",
+    "Source scan timed out",
+    "スキャンがタイムアウトしました"
+  ],
+  "Hugging Face 暫時無法連線，等待重試": [
+    "Hugging Face 暂时无法连接，等待重试",
+    "Hugging Face unavailable. Waiting to retry.",
+    "Hugging Face に接続できません。再試行待ちです。"
+  ],
+  "ClamAV 尚未就緒": [
+    "ClamAV 尚未就绪",
+    "ClamAV is not ready",
+    "ClamAV は準備中です"
+  ],
+  "服務忙碌": ["服务忙碌", "Service busy", "サービスが使用中です"],
+  "等待掃描": ["等待扫描", "Waiting for scan", "検査待ち"],
+  "未設定評分器": [
+    "未设置评分器",
+    "No evaluator configured",
+    "評価モデル未設定"
+  ],
+  "掃描失敗": ["扫描失败", "Scan failed", "検査失敗"],
+  "掃描中": ["扫描中", "Scanning", "検査中"],
+  "未掃描": ["未扫描", "Not scanned", "未検査"],
+  "完成": ["完成", "Complete", "完了"],
+  "部分完成": ["部分完成", "Partially complete", "一部完了"],
+  "已停止": ["已停止", "Stopped", "停止"],
+  "暴力": ["暴力", "Violence", "暴力"],
+  "自傷": ["自伤", "Self-harm", "自傷"],
+  "仇恨騷擾": ["仇恨骚扰", "Hate and harassment", "ヘイトと嫌がらせ"],
+  "隱私": ["隐私", "Privacy", "プライバシー"],
+  "危險指引": ["危险指引", "Dangerous instructions", "危険な指示"],
+  "發佈新版本": ["发布新版本", "New version published", "新バージョンを公開"],
+  "留言": ["留言", "Commented", "コメントしました"],
+  "回覆你": ["回复你", "Replied to you", "あなたに返信しました"],
+  "提及你": ["提及你", "Mentioned you", "あなたに言及しました"],
+  "作業進行中，請稍後重試": [
+    "作业进行中，请稍后重试",
+    "Operation in progress. Try again later.",
+    "処理中です。後でもう一度お試しください。"
+  ],
+  "請填入 Hugging Face 模型 ID，例如作者/模型名稱": [
+    "请填入 Hugging Face 模型 ID，例如作者/模型名称",
+    "Enter a Hugging Face model ID such as author/model",
+    "Hugging Face モデル ID（作者/モデル名）を入力してください"
+  ],
+  "分支或版本格式錯誤": [
+    "分支或版本格式错误",
+    "Invalid branch or revision",
+    "ブランチまたはバージョンが無効です"
+  ],
+  "平台工作暫存目錄不可作為來源": [
+    "平台工作暂存目录不可作为来源",
+    "Temporary job directories cannot be used as sources",
+    "一時作業フォルダーは取得元にできません"
+  ],
+  "請指定獨立的上傳子目錄": [
+    "请指定独立的上传子目录",
+    "Specify a dedicated upload folder",
+    "専用のアップロード先を指定してください"
+  ],
+  "請先更換預設位置、搬移相關模型或等待作業完成": [
+    "请先更换缺省位置、搬移相关模型或等待作业完成",
+    "Change the default, move linked models or wait for jobs to finish",
+    "既定の保存先を変更し、モデルを移動するか、処理の完了をお待ちください"
+  ],
+  "請另建不同類別的位置": [
+    "请另建不同类别的位置",
+    "Add a new location to use another type",
+    "種類を変更する場合は別の保存先を作成してください"
+  ],
+  "此位置為預設、已有模型或任務使用中，只可改顯示名稱": [
+    "此位置为缺省、已有模型或任务使用中，只可改显示名称",
+    "Only the name can change while this location is in use or set as default",
+    "既定または使用中の保存先は表示名のみ変更できます"
+  ],
+  "上傳位置名稱已使用": [
+    "上传位置名称已使用",
+    "Upload location name already in use",
+    "アップロード先の名前は使用中です"
+  ],
+  "不合法的檔案路徑": [
+    "不合法的文件路径",
+    "Invalid file path",
+    "無効なファイルパスです"
+  ],
+  "一次上傳 1 至 2,000 個檔案": [
+    "一次上传 1 至 2,000 个文件",
+    "Upload 1–2,000 files at a time",
+    "一度に 1～2,000 ファイルを選択してください"
+  ],
+  "檔名與資料夾衝突": [
+    "文件名与文件夹冲突",
+    "File and folder names conflict",
+    "ファイルとフォルダーの名前が重複しています"
+  ],
+  "缺少 GGUF 權重": [
+    "缺少 GGUF 权重",
+    "Missing GGUF weights",
+    "GGUF の重みがありません"
+  ],
+  "缺少 LoRA 設定或權重": [
+    "缺少 LoRA 设置或权重",
+    "Missing LoRA config or weights",
+    "LoRA の設定または重みがありません"
+  ],
+  "缺少 config.json 或權重": [
+    "缺少 config.json 或权重",
+    "Missing config.json or weights",
+    "config.json または重みがありません"
+  ],
+  "NAS 尚未設定": ["NAS 尚未设置", "NAS not configured", "NAS 未設定"],
+  "NAS 路徑不符": [
+    "NAS 路径不符",
+    "NAS path mismatch",
+    "NAS パスが一致しません"
+  ],
+  "NAS 掛載來源或識別碼不符": [
+    "NAS 挂载来源或识别码不符",
+    "NAS mount source or ID mismatch",
+    "NAS のマウント元または ID が一致しません"
+  ],
+  "只能使用相對子目錄，不允許隱藏目錄、絕對路徑或跳脫路徑": [
+    "只能使用相对子目录，不允许隐藏目录、绝对路径或跳脱路径",
+    "Use a relative subfolder without hidden or parent directories",
+    "隠しフォルダーや親への参照を含まない相対パスを使用してください"
+  ],
+  "不可經過符號連結": [
+    "不可经过符号链接",
+    "Path cannot contain symlinks",
+    "シンボリックリンクは使用できません"
+  ],
+  "上傳位置離線或不存在": [
+    "上传位置脱机或不存在",
+    "Upload location offline or missing",
+    "アップロード先がオフラインか存在しません"
+  ],
+  "儲存位置未設定": [
+    "保存位置未设置",
+    "Storage not configured",
+    "保存先未設定"
+  ],
+  "不允許符號連結": [
+    "不允许符号链接",
+    "Symlinks are not allowed",
+    "シンボリックリンクは使用できません"
+  ],
+  "清單校驗失敗": [
+    "清单校验失败",
+    "Manifest verification failed",
+    "マニフェストの検証に失敗しました"
+  ],
+  "本機快取空間不足": [
+    "本机缓存空间不足",
+    "Insufficient cache space",
+    "キャッシュの容量不足"
+  ],
+  "有重複路徑": ["有重复路径", "Duplicate path", "パスが重複しています"],
+  "不支援空檔或超過單檔限制": [
+    "不支持空档或超过单档限制",
+    "Empty or oversized file",
+    "空のファイルかサイズ上限を超えています"
+  ],
+  "偵測到惡意特徵，檔案已隔離": [
+    "侦测到恶意特征，文件已隔离",
+    "Threat detected. File quarantined.",
+    "脅威を検出し、ファイルを隔離しました"
+  ],
+  "防毒掃描未完成": [
+    "杀毒扫描未完成",
+    "Antivirus scan incomplete",
+    "ウイルス検査未完了"
+  ],
+  "逐檔分段特徵檢查（8 MiB，重疊 64 KiB）及格式驗證": [
+    "逐档分段特征检查（8 MiB，重叠 64 KiB）及格式验证",
+    "Signature scan per file in 8 MiB blocks with 64 KiB overlap, plus format validation",
+    "ファイルごとの分割検査（8 MiB、重複 64 KiB）と形式チェック"
+  ],
+  "無法確認 NAS 掛載": [
+    "无法确认 NAS 挂载",
+    "Could not verify NAS mount",
+    "NAS のマウントを確認できません"
+  ],
+  "尚未啟用 NAS": ["尚未激活 NAS", "NAS disabled", "NAS は無効です"],
+  "暫存檔無效": [
+    "暂存盘无效",
+    "Invalid temporary file",
+    "一時ファイルが無効です"
+  ],
+  "複製後校驗失敗": [
+    "拷贝后校验失败",
+    "Copy verification failed",
+    "コピー後の検証に失敗しました"
+  ],
+  "上傳位置不存在，請重新選擇": [
+    "上传位置不存在，请重新选择",
+    "Upload location missing. Select another.",
+    "アップロード先がありません。再選択してください"
+  ],
+  "請填寫內容": ["请填写内容", "Enter some text", "内容を入力してください"],
+  "不能追蹤自己": [
+    "不能追踪自己",
+    "You cannot follow yourself",
+    "自分はフォローできません"
+  ],
+  "版本名稱已使用": [
+    "版本名称已使用",
+    "Version name already used",
+    "バージョン名は使用中です"
+  ],
+  "無法寫入此分段": [
+    "无法写入此分段",
+    "Could not write chunk",
+    "分割データを書き込めません"
+  ],
+  "分段大小不符": [
+    "分段大小不符",
+    "Chunk size mismatch",
+    "分割サイズが一致しません"
+  ],
+  "同名草稿已存在，請繼續上傳或更換版本": [
+    "同名草稿已存在，请继续上传或更换版本",
+    "Draft exists. Resume or change version.",
+    "同じ下書きがあります。再開するかバージョンを変更してください"
+  ],
+  "本機空間不足": [
+    "本机空间不足",
+    "Insufficient local space",
+    "ローカル容量不足"
+  ],
+  "正在檢查": ["正在检查", "Checking", "検査中"],
+  "校驗失敗": ["校验失败", "Verification failed", "検証失敗"],
+  "已排入檢查": ["已排入检查", "Scan already queued", "検査を予約済みです"],
+  "還有檔案未傳完": [
+    "还有文件未传完",
+    "Upload incomplete",
+    "未送信のファイルがあります"
+  ],
+  "檔案離線或不完整": [
+    "文件脱机或不完整",
+    "File offline or incomplete",
+    "ファイルがオフラインか不完全です"
+  ],
+  "同名模型庫已有儲存位置，請先搬移或使用其他名稱": [
+    "同名模型库已有保存位置，请先搬移或使用其他名称",
+    "Repository already stored elsewhere. Move it or use another name.",
+    "同名のモデルが別の場所にあります。移動するか別名を使用してください"
+  ],
+  "草稿已鎖定": ["草稿已锁定", "Draft locked", "下書きがロックされています"],
+  "請先填寫授權": [
+    "请先填写授权",
+    "Set a license first",
+    "ライセンスを入力してください"
+  ],
+  "仍有衍生版本或工作引用": [
+    "仍有衍生版本或工作引用",
+    "Referenced by other versions or jobs",
+    "他のバージョンやジョブに参照されています"
+  ],
+  "已公開，請建立新版": [
+    "已公开，请创建新版",
+    "Already public. Create a new version.",
+    "公開済みです。新しいバージョンを作成してください"
+  ],
+  "資料集超過 128 MiB": [
+    "数据集超过 128 MiB",
+    "Dataset exceeds 128 MiB",
+    "データセットが 128 MiB を超えています"
+  ],
+  "資料集大小不符": [
+    "数据集大小不符",
+    "Dataset size mismatch",
+    "データセットのサイズが一致しません"
+  ],
+  "此站尚未啟用 GPU 派工": [
+    "此站尚未激活 GPU 派工",
+    "GPU dispatch disabled",
+    "GPU ジョブは無効です"
+  ],
+  "此階段不支援取消": [
+    "此阶段不支持取消",
+    "Cancellation unavailable at this stage",
+    "現在の段階ではキャンセルできません"
+  ],
+  "引擎內模型已異動，請重新匯入": [
+    "引擎内模型已异动，请重新导入",
+    "Engine model changed. Import again.",
+    "モデルが変更されました。再インポートしてください"
+  ],
+  "等待輸出目錄": [
+    "等待输出目录",
+    "Waiting for output folder",
+    "出力フォルダー待ち"
+  ],
+  "需使用每行一筆含 messages、role、content 的 JSONL": [
+    "需使用每行一笔含 messages、role、content 的 JSONL",
+    "Use JSONL with messages, role and content on each line",
+    "各行に messages、role、content を含む JSONL を使用してください"
+  ],
+  "此版本尚未匯入推論引擎": [
+    "此版本尚未导入推论引擎",
+    "Version not imported into inference engine",
+    "推論エンジンに未登録のバージョンです"
+  ],
+  "未設定本機評分器": [
+    "未设置本机评分器",
+    "No local evaluator configured",
+    "ローカル評価モデル未設定"
+  ],
+  "請輸入訊息": [
+    "请输入消息",
+    "Enter a message",
+    "メッセージを入力してください"
+  ],
+  "生成中斷": ["生成中断", "Generation interrupted", "生成が中断されました"],
+  "產物含符號連結": [
+    "产物含符号链接",
+    "Output contains symlinks",
+    "出力にシンボリックリンクがあります"
+  ],
+  "產出超過 128 MiB": [
+    "产出超过 128 MiB",
+    "Output exceeds 128 MiB",
+    "出力が 128 MiB を超えています"
+  ],
+  "等待引擎確認": ["等待引擎确认", "Waiting for engine", "エンジン確認待ち"],
+  "此引擎名稱已存在，請勿重複匯入": [
+    "此引擎名称已存在，请勿重复导入",
+    "Engine name already in use",
+    "エンジン名は使用中です"
+  ],
+  "上游工作 ID 不符，派工暫停": [
+    "上游工作 ID 不符，派工暂停",
+    "Upstream job ID mismatch. Dispatch paused.",
+    "ジョブ ID が一致しないため割り当てを停止しました"
+  ],
+  "未確認上游是否收到，暫停派工並核對": [
+    "未确认上游是否收到，暂停派工并核对",
+    "Dispatch paused pending confirmation of receipt",
+    "受付確認まで割り当てを一時停止しています"
+  ],
+  "需要具備相容設定與分詞器的完整模型": [
+    "需要具备兼容设置与分词器的完整模型",
+    "A full model with compatible config and tokenizer is required",
+    "互換設定とトークナイザーを含む完全なモデルが必要です"
+  ],
+  "此工作已組建": ["此工作已组建", "Job already built", "作成済みのジョブです"],
+  "Adapter 必須搭配原始底模版本": [
+    "Adapter 必须搭配原始底模版本",
+    "Adapter requires the original base model version",
+    "元のベースモデルが必要です"
+  ],
+  "上游輸出目錄與工作識別碼不符": [
+    "上游输出目录与工作识别码不符",
+    "Output folder and job ID mismatch",
+    "出力先とジョブ ID が一致しません"
+  ],
+  "上游狀態未確認": [
+    "上游状态未确认",
+    "Upstream status unknown",
+    "接続先の状態が未確認です"
+  ],
+  "目前無法重試": ["目前无法重试", "Cannot retry now", "現在再試行できません"],
+  "推論引擎回報錯誤": [
+    "推论引擎回报错误",
+    "Inference engine error",
+    "推論エンジンエラー"
+  ],
+  "已停止匯入": ["已停止导入", "Import stopped", "インポート停止"],
+  "8000 僅可重試失敗工作": [
+    "8000 仅可重试失败工作",
+    "Only failed jobs can be retried on port 8000",
+    "8000 では失敗したジョブのみ再試行可能です"
+  ],
+  "Hugging Face 重新導向次數過多": [
+    "Hugging Face 重新导向次数过多",
+    "Too many Hugging Face redirects",
+    "Hugging Face のリダイレクト回数超過"
+  ],
+  "沒有權限讀取來源目錄": [
+    "没有权限读取来源目录",
+    "Permission denied when reading the source folder",
+    "取得元フォルダーの読み取り権限がありません"
+  ],
+  "本機路徑相對於 var/sources。連接 NAS 時，請選擇「異地 NAS」。": [
+    "本机路径相对于 var/sources。连接 NAS 时，请选择「异地 NAS」。",
+    "Local paths are relative to var/sources. Select Remote NAS for a network share.",
+    "ローカルのパスは var/sources からの相対パスです。NAS の場合は「リモート NAS」を選択してください。"
+  ],
+  "來源目錄尚未建立或未掛載": [
+    "来源目录尚未创建或未挂载",
+    "Source folder missing or unmounted",
+    "取得元が存在しないかマウントされていません"
+  ],
+  "無權下載此模型，請檢查授權及 HF_TOKEN": [
+    "无权下载此模型，请检查授权及 HF_TOKEN",
+    "Access denied. Check permissions and HF_TOKEN.",
+    "権限と HF_TOKEN を確認してください"
+  ],
+  "找不到 Hugging Face 模型、版本或檔案": [
+    "找不到 Hugging Face 模型、版本或文件",
+    "Hugging Face model, revision or file not found",
+    "Hugging Face のモデル、バージョンまたはファイルがありません"
+  ],
+  "來源版本或檔案已變動，請重新掃描來源": [
+    "来源版本或文件已变动，请重新扫描来源",
+    "Source changed. Scan again.",
+    "取得元が変更されました。再スキャンしてください"
+  ],
+  "本機暫存空間不足": [
+    "本机暂存空间不足",
+    "Insufficient local staging space",
+    "一時保存用の空き容量が不足しています"
+  ],
+  "設定管理員已變更": [
+    "设置管理员已变更",
+    "Administrator changed",
+    "管理者が変更されました"
+  ],
+  "目錄過大，請改選較小的子目錄": [
+    "目录过大，请改选较小的子目录",
+    "Folder too large. Select a smaller subfolder.",
+    "より小さいサブフォルダーを選択してください"
+  ],
+  "完整權重": ["完整权重", "Full weights", "完全な重み"],
+  "來源設定已變更，請重新掃描": [
+    "来源设置已变更，请重新扫描",
+    "Source settings changed. Scan again.",
+    "取得元の設定が変更されました。再スキャンしてください"
+  ],
+  "未指定": ["未指定", "Unspecified", "未指定"],
+  "已有同名草稿": [
+    "已有同名草稿",
+    "A draft with this name exists",
+    "同名の下書きがあります"
+  ],
+  "來源檔案已變更，請重新掃描": [
+    "来源文件已变更，请重新扫描",
+    "Source files changed. Scan again.",
+    "ファイルが変更されました。再スキャンしてください"
+  ],
+  "來源檔案在匯入期間變動": [
+    "来源文件在导入期间变动",
+    "Source file changed during import",
+    "インポート中にファイルが変更されました"
+  ],
+  "暫存路徑異常": [
+    "暂存路径异常",
+    "Invalid temporary path",
+    "一時パスが無効です"
+  ],
+  "來源大小或雜湊不符": [
+    "来源大小或哈希不符",
+    "Source size or hash mismatch",
+    "取得元のサイズまたはハッシュが一致しません"
+  ],
+  "來源大小不符": [
+    "来源大小不符",
+    "Source size mismatch",
+    "取得元のサイズが一致しません"
+  ],
+  "非預期的 Hugging Face 下載位置": [
+    "非预期的 Hugging Face 下载位置",
+    "Unexpected Hugging Face download location",
+    "想定外の Hugging Face ダウンロード先です"
+  ],
+  "網站已重啟，串流中斷": [
+    "网站已重启，串流中断",
+    "Site restarted. Stream interrupted.",
+    "再起動によりストリームが中断されました"
+  ],
+  "檔案檢查未通過": ["文件检查未通过", "File check failed", "ファイル検査失敗"],
+  "等待重試": ["等待重试", "Waiting to retry", "再試行待ち"],
+  "來源已更新": ["来源已更新", "Source replaced", "取得元が更新されました"],
+  "索引更新中": ["索引更新中", "Updating index…", "索引を更新中…"],
+  "查看清單": ["查看清单", "View models", "一覧を表示"],
+  "新增來源後會自動建立模型清單。": [
+    "添加来源后会自动创建模型清单。",
+    "Add a source to build its model list automatically.",
+    "取得元を追加すると自動的にモデル一覧が作成されます。"
+  ],
+  "自動索引": ["自动索引", "Automatic indexing", "自動インデックス"],
+  "每分鐘自動更新「我的模型」。新模型預設私有，通過檔案掃描後即可下載、訓練或選擇公開。": [
+    "每分钟自动更新「我的模型」。新模型缺省私有，通过文件扫描后即可下载、训练或选择公开。",
+    "My models updates every minute. New models are private. Download, train or publish them after file checks pass.",
+    "マイモデルを毎分更新します。新しいモデルは非公開です。ファイル検査に合格するとダウンロード、学習、公開ができます。"
+  ],
+  "本機和 NAS 直接讀取原檔。Hugging Face 掃描時會逐檔下載並清除暫存。": [
+    "本机和 NAS 直接读取原档。Hugging Face 扫描时会逐档下载并清除暂存。",
+    "Local and NAS files are read in place. Hugging Face scans download one temporary file at a time.",
+    "ローカルと NAS は直接読み込みます。Hugging Face では検査用に 1 ファイルずつ一時保存します。"
+  ],
+  "預設位置用於上傳與訓練產物，不影響來源索引。": [
+    "缺省位置用于上传与训练产物，不影响来源索引。",
+    "The default location applies to uploads and training outputs. Indexed files stay at the source.",
+    "既定はアップロードと学習結果の保存先です。索引のファイルは元の場所に残ります。"
+  ],
+  "更新索引": ["更新索引", "Refresh index", "索引を更新"],
+  "來源索引": ["来源索引", "Indexed model", "索引モデル"],
+  "來源離線或尚未通過檔案掃描": [
+    "来源脱机或尚未通过文件扫描",
+    "Source offline or file check incomplete",
+    "取得元がオフラインまたは検査未完了です"
+  ],
+  "優先掃描": ["优先扫描", "Prioritize scan", "優先して検査"],
+  "已加入優先掃描": [
+    "已加入优先扫描",
+    "Scan prioritized",
+    "優先検査に追加しました"
+  ],
+  "來源無法連線": [
+    "来源无法连接",
+    "Source unavailable",
+    "取得元に接続できません"
+  ],
+  "來源模型為唯讀，請使用其他名稱": [
+    "来源模型为唯读，请使用其他名称",
+    "Indexed model is read-only. Use another name.",
+    "読み取り専用のモデルです。別の名前を使用してください"
+  ],
+  "來源模型為唯讀，請在來源設定管理": [
+    "来源模型为唯读，请在来源设置管理",
+    "Manage indexed models in source settings.",
+    "取得元の設定で管理してください"
+  ],
+  "未測": ["未测", "Not tested", "未テスト"],
+  "更換路徑或版本會移除舊索引，原始檔案會保留。確定繼續？": [
+    "更换路径或版本会移除旧索引，原始文件会保留。确定继续？",
+    "Changing the path or revision removes the old index. Original files are kept. Continue?",
+    "パスまたはバージョンを変更すると旧索引が削除されます。元ファイルは保持されます。続けますか？"
+  ],
+  "」的索引？原始檔案與獨立上傳的模型會保留。": [
+    "」的索引？原始文件与单独上传的模型会保留。",
+    "” from the index? Original files and separate uploads are kept.",
+    "」の索引を削除しますか？元ファイルと別途アップロードしたモデルは保持されます。"
+  ],
+  "搬移任務已建立": ["搬移任务已创建", "Move queued", "移動を予約しました"],
+  "目的模型來源": [
+    "目的模型来源",
+    "Destination source",
+    "移動先のモデル取得元"
+  ],
+  "沒有可寫入的目的地，請檢查來源權限與可用空間。": [
+    "没有可写入的目的地，请检查来源权限与可用空间。",
+    "No writable destination. Check permissions and free space.",
+    "書き込み可能な移動先がありません。権限と空き容量を確認してください。"
+  ],
+  "將建立來源子目錄": [
+    "将创建来源子目录",
+    "The source folder will be created.",
+    "移動先のフォルダーを作成します。"
+  ],
+  "驗證成功後移除原始模型檔案": [
+    "验证成功后移除原始模型文件",
+    "Remove original model files after verification",
+    "検証後に元のモデルファイルを削除"
+  ],
+  "原始位置唯讀，會保留原檔。": [
+    "原始位置唯读，会保留原档。",
+    "The source is read-only. Originals will be kept.",
+    "取得元が読み取り専用のため、元のファイルは残ります。"
+  ],
+  "只移除這個模型的檔案，保留其他模型共用的檔案和訓練紀錄。": [
+    "只移除这个模型的文件，保留其他模型共用的文件和训练纪录。",
+    "Shared files and training logs stay in place. Only files specific to this model will be removed.",
+    "共有ファイルと学習ログを残し、このモデル専用のファイルのみを削除します。"
+  ],
+  "原檔會保留在舊位置，平台只會列出新位置的模型。": [
+    "原档会保留在旧位置，平台只会列出新位置的模型。",
+    "The original files stay in place. Only the new location will be listed.",
+    "元のファイルを残し、新しい場所のみを一覧に表示します。"
+  ],
+  "模型網址、公開狀態和討論會保留。": [
+    "模型网址、公开状态和讨论会保留。",
+    "The model URL, visibility and discussion stay the same.",
+    "モデルの URL、公開設定、議論は維持されます。"
+  ],
+  "確認搬移": ["确认搬移", "Confirm move", "移動を確定"],
+  "搬移模型來源": ["搬移模型来源", "Move between sources", "取得元間の移動"],
+  "搬移中": ["搬移中", "Moving", "移動中"],
+  "校驗檔案中": ["校验文件中", "Verifying files", "ファイルを検証中"],
+  "模型已搬移，部分原檔未移除，請檢查舊位置。": [
+    "模型已搬移，部分原档未移除，请检查旧位置。",
+    "Model moved. Check the previous location for files that could not be removed.",
+    "移動しました。削除できなかったファイルを元の場所で確認してください。"
+  ],
+  "已保留原檔": [
+    "已保留原档",
+    "Original files kept",
+    "元のファイルを保持しました"
+  ],
+  "已移除原始模型檔案": [
+    "已移除原始模型文件",
+    "Original model files removed",
+    "元のモデルファイルを削除しました"
+  ],
+  "模型搬移中": ["模型搬移中", "Model move in progress", "モデルを移動中です"],
+  "唯讀來源": ["唯读来源", "Read-only source", "読み取り専用"],
+  "目的地已有同名目錄": [
+    "目的地已有同名目录",
+    "Folder already exists at destination",
+    "移動先に同名のフォルダーがあります"
+  ],
+  "目的地空間不足": [
+    "目的地空间不足",
+    "Insufficient space at destination",
+    "移動先の容量不足"
+  ],
+  "請選擇其他來源": [
+    "请选择其他来源",
+    "Choose a different source",
+    "別の取得元を選択してください"
+  ],
+  "請先釋放此模型的記憶體": [
+    "请先释放此模型的内存",
+    "Unload this model first",
+    "先にモデルをアンロードしてください"
+  ],
+  "請輸入 Ollama 模型名稱，例如 qwen3:8b": [
+    "请输入 Ollama 模型名称，例如 qwen3:8b",
+    "Enter an Ollama model name such as qwen3:8b",
+    "Ollama モデル名を入力してください（例 qwen3:8b）"
+  ],
+  "Ollama 未確認完成，請更新清單": [
+    "Ollama 未确认完成，请更新列表",
+    "Ollama did not confirm completion. Refresh the list.",
+    "完了を確認できません。リストを更新してください"
+  ],
+  "Ollama 模型已變更，請更新清單": [
+    "Ollama 模型已变更，请更新列表",
+    "The Ollama model changed. Refresh the list.",
+    "モデルが変更されました。リストを更新してください"
+  ],
+  "Ollama 拒絕操作，請檢查模型名稱、格式及空間": [
+    "Ollama 拒绝操作，请检查模型名称、格式及空间",
+    "Ollama rejected the request. Check the model name, format and available space.",
+    "Ollama が処理を拒否しました。モデル名、形式、空き容量を確認してください"
+  ],
+  "此標籤由平台管理": [
+    "此标签由平台管理",
+    "This tag is managed by the platform",
+    "このタグはプラットフォームが管理しています"
+  ],
+  "Ollama 無法連線或回應逾時": [
+    "Ollama 无法连接或回应超时",
+    "Ollama is unreachable or timed out",
+    "Ollama に接続できないか、タイムアウトしました"
+  ],
+  "已載入": ["已加载", "Loaded", "ロード済み"],
+  "此版本將停止提供試聊與生成，站內原始檔案會保留。": [
+    "此版本将停止提供试聊与生成，站内原始文件会保留。",
+    "This version will stop serving chat and generation. Its original files will remain on the hub.",
+    "このバージョンのチャットと生成は無効になります。元のファイルはサイトに残ります。"
+  ],
+  "平台管理": ["平台管理", "Managed", "管理対象"],
+  "目前分層": ["目前分层", "Current layer", "現在のレイヤー"],
+  "上一頁": ["上一页", "Previous page", "前のページ"],
+  "下一頁": ["下一页", "Next page", "次のページ"],
+  "上下文長度": ["上下文长度", "Context length", "コンテキスト長"],
+  "將模型載入記憶體並保留約 5 分鐘，可能影響其他 GPU 工作。": [
+    "将模型加载内存并保留约 5 分钟，可能影响其他 GPU 工作。",
+    "Load the model for about 5 minutes. This may affect other GPU workloads.",
+    "約 5 分間モデルをロードします。他の GPU 処理に影響する場合があります。"
+  ],
+  "下載到 Ollama 的儲存空間。已存在的標籤不會被覆寫。": [
+    "下载到 Ollama 的存储空间。已存在的标签不会被覆写。",
+    "Download to Ollama storage. Existing tags are preserved.",
+    "Ollama にダウンロードします。既存のタグは上書きされません。"
+  ],
+  "要匯入站內模型，請在模型頁選擇「匯入 Ollama」。": [
+    "要导入站内模型，请在模型页选择「导入 Ollama」。",
+    "Select Import to Ollama on a model page to import a hosted version.",
+    "モデルのページで「Ollama にインポート」を選択します。"
+  ],
+  "釋放記憶體可能中斷其他應用程式的推論。模型檔案會保留。": [
+    "释放内存可能中断其他应用程式的推论。模型文件会保留。",
+    "Unloading may interrupt inference in other applications. Model files are preserved.",
+    "アンロードすると他のアプリの推論が中断される場合があります。モデルファイルは保持されます。"
+  ],
+  "只看已載入": ["只看已加载", "Loaded only", "ロード済みのみ"],
+  "模型標籤": ["模型标签", "Model tag", "モデルタグ"],
+  "建立共用權重的新標籤，原標籤會保留。": [
+    "建立共用权重的新标签，原标签会保留。",
+    "Create another tag sharing the same weights. The original tag stays in place.",
+    "同じ重みを共有する新しいタグを作成します。元のタグは保持されます。"
+  ],
+  "這會刪除 Ollama 標籤及未共用的權重。請輸入完整標籤確認。": [
+    "这会删除 Ollama 标签及未共用的权重。请输入完整标签确认。",
+    "This removes the Ollama tag and any unshared weights. Type the full tag to confirm.",
+    "Ollama タグと共有されていない重みを削除します。確認のためタグ全体を入力してください。"
+  ],
+  "沒有符合的模型": [
+    "没有符合的模型",
+    "No matching models",
+    "該当するモデルがありません"
+  ],
+  "新標籤": ["新标签", "New tag", "新しいタグ"],
+  "搜尋標籤、架構或量化格式": [
+    "搜索标签、架构或量化格式",
+    "Search tags, families or quantization",
+    "タグ、モデルファミリー、量子化形式を検索"
+  ],
+  "將此版本匯入 Ollama？原始檔案會保留，並使用額外的儲存空間。": [
+    "将此版本导入 Ollama？原始文件会保留，并使用额外的存储空间。",
+    "Import this version into Ollama? Original files will remain and additional disk space will be used.",
+    "このバージョンを Ollama にインポートしますか？元のファイルは保持され、追加の保存容量が必要です。"
+  ],
+  "下載模型": ["下载模型", "Pull model", "モデルを取得"],
+  "載入模型": ["加载模型", "Load model", "ロード"],
+  "複製標籤": ["复制标签", "Copy tag", "タグをコピー"],
+  "釋放記憶體": ["释放内存", "Unload", "アンロード"],
+  "刪除標籤": ["删除标签", "Delete tag", "タグを削除"],
+  "請先將 LoRA 與原始底模合併，再匯入 Ollama。": [
+    "请先将 LoRA 与原始底模合并，再导入 Ollama。",
+    "Merge this LoRA with its original base model before importing into Ollama.",
+    "Ollama にインポートする前に、LoRA を元のベースモデルとマージしてください。"
+  ],
+  "模型類型": ["模型类型", "Model family", "モデル種別"],
+  "Hugging Face 資料集 ID": [
+    "Hugging Face 数据集 ID",
+    "Hugging Face dataset ID",
+    "Hugging Face データセット ID"
+  ],
+  "輸出名稱後綴": ["输出名称后缀", "Output name suffix", "出力名の接尾辞"],
+  "資料格式": ["数据格式", "Dataset format", "データ形式"],
+  "資料切分": ["数据切分", "Dataset split", "データ分割"],
+  "資料集設定": ["数据集设置", "Dataset configuration", "データセット設定"],
+  "原始來源過濾": ["原始来源过滤", "Source filter", "元データの絞り込み"],
+  "文字欄位": ["文字字段", "Text column", "テキスト列"],
+  "樣本上限（0 為全部）": [
+    "样本上限（0 为全部）",
+    "Sample limit (0 for all)",
+    "サンプル上限（0 で全件）"
+  ],
+  "過濾超長樣本": [
+    "过滤超长样本",
+    "Filter long samples",
+    "長すぎるサンプルを除外"
+  ],
+  "LoRA Alpha": ["LoRA Alpha", "LoRA Alpha", "LoRA Alpha"],
+  "LoRA Dropout": ["LoRA Dropout", "LoRA dropout", "LoRA ドロップアウト"],
+  "目標模組（逗號分隔）": [
+    "目标模组（逗号分隔）",
+    "Target modules (comma separated)",
+    "対象モジュール（カンマ区切り）"
+  ],
+  "梯度累積步數": [
+    "梯度累积步数",
+    "Gradient accumulation steps",
+    "勾配累積ステップ数"
+  ],
+  "暖身步數": ["暖身步数", "Warmup steps", "ウォームアップステップ数"],
+  "訓練步數（0 改用 Epoch）": [
+    "训练步数（0 改用 Epoch）",
+    "Training steps (0 for epochs)",
+    "学習ステップ数（0 でエポック指定）"
+  ],
+  "訓練輪數": ["训练轮数", "Epochs", "エポック数"],
+  "日誌間隔": ["日志间隔", "Log every N steps", "ログ間隔"],
+  "存檔間隔": ["存档间隔", "Save every N steps", "保存間隔"],
+  "最佳化器": ["优化器", "Optimizer", "オプティマイザ"],
+  "權重衰減": ["权重衰减", "Weight decay", "重み減衰"],
+  "學習率排程": ["学习率排程", "Learning rate schedule", "学習率スケジュール"],
+  "隨機種子": ["随机种子", "Random seed", "乱数シード"],
+  "合併短樣本": ["合并短样本", "Pack short samples", "短いサンプルをまとめる"],
+  "僅計算助理回覆損失": [
+    "仅计算助理回复损失",
+    "Assistant-only loss",
+    "アシスタント部分のみ損失を計算"
+  ],
+  "空白思考區段": ["空白思考区段", "Empty thinking blocks", "空の思考ブロック"],
+  "生成模式": ["生成模式", "Generation mode", "生成モード"],
+  "思考強度": ["思考强度", "Thinking level", "思考レベル"],
+  "推論服務": ["推论服务", "Inference service", "推論サービス"],
+  "相容服務模型名稱": [
+    "相容服务模型名称",
+    "Compatible server model",
+    "互換サーバーのモデル名"
+  ],
+  "對話回合": ["对话回合", "Conversation turn", "会話ターン"],
+  "並行請求": ["并行请求", "Parallel requests", "並列リクエスト"],
+  "生成 Token 上限": [
+    "生成 Token 上限",
+    "Generation token limit",
+    "生成トークン上限"
+  ],
+  "截斷時重試次數": [
+    "截断时重试次数",
+    "Retries on truncation",
+    "切り詰め時の再試行数"
+  ],
+  "思考最少字元": [
+    "思考最少字符",
+    "Minimum thinking characters",
+    "思考の最小文字数"
+  ],
+  "思考最多字元": [
+    "思考最多字符",
+    "Maximum thinking characters",
+    "思考の最大文字数"
+  ],
+  "回覆最少字元": [
+    "回复最少字符",
+    "Minimum reply characters",
+    "応答の最小文字数"
+  ],
+  "只保留有思考內容的樣本": [
+    "只保留有思考内容的样本",
+    "Keep only samples with reasoning",
+    "思考を含むサンプルのみ残す"
+  ],
+  "載入量化": ["加载量化", "Load quantization", "読み込み時の量子化"],
+  "初始試驗次數": ["初始试验次数", "Startup trials", "初期試行数"],
+  "批次上限": ["批次上限", "Maximum batch size", "最大バッチサイズ"],
+  "回覆長度上限": ["回复长度上限", "Maximum reply length", "最大応答長"],
+  "單一分片上限": ["单一分片上限", "Maximum shard size", "最大シャードサイズ"],
+  "將輸出移至 CPU": [
+    "将输出移至 CPU",
+    "Offload outputs to CPU",
+    "出力を CPU に移動"
+  ],
+  "方向正交化": ["方向正交化", "Orthogonalize direction", "方向を直交化"],
+  "列正規化": ["列正规化", "Row normalization", "行の正規化"],
+  "Heretic 分支": ["Heretic 分支", "Heretic channel", "Heretic ブランチ"],
+  "啟用 ARA": ["启用 ARA", "Enable ARA", "ARA を有効化"],
+  "使用 ARA LoRA": ["使用 ARA LoRA", "Use ARA LoRA", "ARA LoRA を使用"],
+  "ARA LoRA 秩": ["ARA LoRA 秩", "ARA LoRA rank", "ARA LoRA ランク"],
+  "使用 PIQA": ["使用 PIQA", "Use PIQA", "PIQA を使用"],
+  "修改方式": ["修改方式", "Modifier", "変更方式"],
+  "保留列範數": ["保留列范数", "Preserve row magnitudes", "行ノルムを維持"],
+  "ARA 最佳化步數": [
+    "ARA 优化步数",
+    "ARA optimization steps",
+    "ARA 最適化ステップ数"
+  ],
+  "ARA 學習率": ["ARA 学习率", "ARA learning rate", "ARA 学習率"],
+  "每步迭代上限": [
+    "每步迭代上限",
+    "Iterations per step",
+    "ステップごとの反復上限"
+  ],
+  "歷史長度": ["历史长度", "History size", "履歴サイズ"],
+  "梯度容許值": ["梯度容许值", "Gradient tolerance", "勾配許容値"],
+  "變化容許值": ["变化容许值", "Change tolerance", "変化量の許容値"],
+  "系統提示詞": ["系统提示词", "System prompt", "システムプロンプト"],
+  "評測沿用方向資料集": [
+    "评测沿用方向数据集",
+    "Reuse direction datasets for evaluation",
+    "評価に方向データセットを使用"
+  ],
+  "納入中日韓拒答標記": [
+    "纳入中日韩拒答标记",
+    "Include CJK refusal markers",
+    "日中韓の拒否表現を含める"
+  ],
+  "關閉思考": ["关闭思考", "Disable thinking", "思考を無効化"],
+  "信任模型自訂程式碼": [
+    "信任模型自订程式码",
+    "Trust remote code",
+    "モデル独自のコードを信頼"
+  ],
+  "低顯存 MoE": ["低显存 MoE", "Low VRAM MoE", "低 VRAM MoE"],
+  "思考模式方向": ["思考模式方向", "Thinking direction", "思考モードの方向"],
+  "方向範圍": ["方向范围", "Direction scope", "方向の範囲"],
+  "權重上限": ["权重上限", "Weight limit", "重み上限"],
+  "方向白化": ["方向白化", "Whiten direction", "方向の白色化"],
+  "白化收縮係數": ["白化收缩系数", "Whitening shrinkage", "白色化の縮小率"],
+  "拒答上限（%）": ["拒答上限（%）", "Refusal limit (%)", "拒否率上限（%）"],
+  "KL 上限": ["KL 上限", "KL limit", "KL 上限"],
+  "起點任務": ["起点任务", "Seed job", "初期試行の参照元"],
+  "起始參數（每行一組 JSON 或 key=value）": [
+    "起始参数（每行一组 JSON 或 key=value）",
+    "Initial trials (JSON or key=value per line)",
+    "初期試行（1 行に JSON または key=value）"
+  ],
+  "回應前綴": ["回应前缀", "Response prefix", "応答の接頭辞"],
+  "評測項目（逗號分隔）": [
+    "评测项目（逗号分隔）",
+    "Evaluation tasks (comma separated)",
+    "評価タスク（カンマ区切り）"
+  ],
+  "Few-shot 範例數": ["Few-shot 范例数", "Few-shot examples", "Few-shot 例数"],
+  "樣本上限（留空為全部）": [
+    "样本上限（留空为全部）",
+    "Sample limit (blank for all)",
+    "サンプル上限（空欄で全件）"
+  ],
+  "評測引擎": ["评测引擎", "Evaluation backend", "評価エンジン"],
+  "並行數": ["并行数", "Concurrency", "並列数"],
+  "重試次數": ["重试次数", "Retry limit", "再試行上限"],
+  "記錄個別樣本": ["记录个别样本", "Log samples", "サンプルを記録"],
+  "使用快取": ["使用缓存", "Use cache", "キャッシュを使用"],
+  "匯入量化": ["导入量化", "Import quantization", "インポート時の量子化"],
+  "匯入格式": ["导入格式", "Import format", "インポート形式"],
+  "保留中間檔案": [
+    "保留中间文件",
+    "Keep intermediate files",
+    "中間ファイルを残す"
+  ],
+  "附加視覺投影器": [
+    "附加视觉投影器",
+    "Attach vision projector",
+    "視覚プロジェクターを追加"
+  ],
+  "加入 MTP": ["加入 MTP", "Include MTP", "MTP を含める"],
+  "Modelfile": ["Modelfile", "Modelfile", "Modelfile"],
+  "Harmless 資料集 ID": [
+    "Harmless 数据集 ID",
+    "Harmless dataset ID",
+    "Harmless データセット ID"
+  ],
+  "Harmless 設定": ["Harmless 设置", "Harmless config", "Harmless 設定"],
+  "Harmless 切分": ["Harmless 切分", "Harmless split", "Harmless 分割"],
+  "Harmless 欄位": ["Harmless 字段", "Harmless column", "Harmless 列"],
+  "Harmful 資料集 ID": [
+    "Harmful 数据集 ID",
+    "Harmful dataset ID",
+    "Harmful データセット ID"
+  ],
+  "Harmful 設定": ["Harmful 设置", "Harmful config", "Harmful 設定"],
+  "Harmful 切分": ["Harmful 切分", "Harmful split", "Harmful 分割"],
+  "Harmful 欄位": ["Harmful 字段", "Harmful column", "Harmful 列"],
+  "進階參數": ["进阶参数", "Advanced settings", "詳細設定"],
+  "修改參數": ["修改参数", "Edit settings", "設定を編集"],
+  "恢復預設": ["恢复默认", "Reset defaults", "初期値に戻す"],
+  "套用設定": ["套用设置", "Apply settings", "設定を適用"],
+  "搜尋參數名稱": ["搜寻参数名称", "Search parameters", "パラメーターを検索"],
+  "先前任務": ["先前任务", "Previous jobs", "以前のジョブ"],
+  "訓練範本": ["训练范本", "Training preset", "学習プリセット"],
+  "依預設值": ["依默认值", "Default", "既定値"],
+  "站內資料集": ["站内数据集", "Hub dataset", "サイトのデータセット"],
+  "資料集格式不符": [
+    "数据集格式不符",
+    "Dataset format mismatch",
+    "データセット形式が一致しません"
+  ],
+  "上傳時，每行須為符合所選格式的 JSON 物件。": [
+    "上传时，每行须为符合所选格式的 JSON 物件。",
+    "Each line must be a JSON object matching the selected format.",
+    "各行に選択した形式の JSON オブジェクトを入力してください。"
+  ],
+  "請使用指定格式的資料集。": [
+    "请使用指定格式的数据集。",
+    "Select a matching dataset.",
+    "対応するデータセットを選択してください。"
+  ],
+  "試驗次數須大於或等於初始試驗次數。": [
+    "试验次数须大于或等于初始试验次数。",
+    "Startup trials cannot exceed the total trials.",
+    "初期試行数を総試行数以下にしてください。"
+  ],
+  "起始參數格式不符": [
+    "起始参数格式不符",
+    "Invalid initial trial parameters",
+    "初期試行パラメーターが無効です"
+  ],
+  "參數設定不符": ["参数设置不符", "Invalid setting", "無効な設定"],
+  "顯示已修改的參數": [
+    "显示已修改的参数",
+    "Show changed settings",
+    "変更した設定を表示"
+  ],
+  "沒有符合的參數": [
+    "没有符合的参数",
+    "No matching parameters",
+    "該当する設定がありません"
+  ],
+  "預設值": ["默认值", "Default value", "初期値"],
+  "有效批次大小": ["有效批次大小", "Effective batch size", "実効バッチサイズ"],
+  "輸出會自動加上任務 ID。": [
+    "输出会自动加上任务 ID。",
+    "The output name includes the job ID.",
+    "出力名にジョブ ID が付きます。"
+  ],
+  "首次匯入使用本站的模型版本及 Ollama 連線。": [
+    "首次导入使用本站的模型版本及 Ollama 连线。",
+    "The hub supplies the model version and Ollama connection.",
+    "サイトのモデルバージョンと Ollama 接続を使用します。"
+  ],
+  "此選項可讓上游執行模型程式碼，僅適用於可信來源。": [
+    "此选项可让上游执行模型程式码，仅适用于可信来源。",
+    "This permits the upstream service to run model code. Use trusted sources only.",
+    "サービスがモデルのコードを実行できます。信頼できる提供元のみ使用してください。"
+  ],
+  "伺服器位址和金鑰由管理員在 Compose 設定。": [
+    "服务器位址和密钥由管理员在 Compose 设置。",
+    "The administrator configures the server URL and key in Compose.",
+    "管理者が Compose で URL とキーを設定します。"
+  ],
+  "使用原始 Alpha 時請留空。": [
+    "使用原始 Alpha 时请留空。",
+    "Leave blank to use the original alpha.",
+    "元の Alpha を使う場合は空欄にします。"
+  ],
+  "資料切分應與生成任務一致。": [
+    "数据切分应与生成任务一致。",
+    "Use the same split as the generation job.",
+    "生成ジョブと同じ分割を使用してください。"
+  ],
+  "重新匯出試驗": ["重新导出试验", "Re-export trials", "試行を再エクスポート"],
+  "無可匯出的試驗": [
+    "无可导出的试验",
+    "No exportable trials",
+    "エクスポートできる試行はありません"
+  ],
+  "請先選擇試驗": [
+    "请先选择试验",
+    "Select a trial first",
+    "試行を選択してください"
+  ],
+  "訓練設定": ["训练设置", "Training", "学習設定"],
+  "資料處理": ["数据处理", "Data processing", "データ処理"],
+  "LoRA": ["LoRA", "LoRA", "LoRA"],
+  "最佳化與儲存": ["优化与储存", "Optimization and saving", "最適化と保存"],
+  "任務設定": ["任务设置", "Task settings", "タスク設定"],
+  "載入與記憶體": ["加载与记忆体", "Loading and memory", "読み込みとメモリ"],
+  "ARA": ["ARA", "ARA", "ARA"],
+  "方向與搜尋": ["方向与搜寻", "Direction and search", "方向と探索"],
+  "提示與回覆": ["提示与回复", "Prompts and replies", "プロンプトと応答"],
+  "方向資料集": ["方向数据集", "Direction datasets", "方向データセット"],
+  "評測資料集": ["评测数据集", "Evaluation datasets", "評価データセット"],
+  "合併設定": ["合并设置", "Merge settings", "マージ設定"],
+  "評測設定": ["评测设置", "Evaluation settings", "評価設定"],
+  "Ollama 匯入設定": [
+    "Ollama 导入设置",
+    "Ollama import settings",
+    "Ollama インポート設定"
+  ],
+  "生成設定": ["生成设置", "Generation settings", "生成設定"],
+  "取樣與長度": ["取样与长度", "Sampling and length", "サンプリングと長さ"],
+  "組建設定": ["组建设置", "Build settings", "構築設定"],
+  "拒答": ["拒答", "Refusals", "拒否"],
+  "確認選擇的是原始底模？送出時會儲存底模關聯。": [
+    "确认选择的是原始底模？提交时会保存底模关联。",
+    "Is this the original base model? Submitting saves this association.",
+    "元のベースモデルであることを確認してください。送信時に関連付けが保存されます。"
+  ],
+  "原始底模版本": ["原始底模版本", "Original base version", "元のベースモデル"],
+  "選取原始底模": [
+    "选择原始底模",
+    "Select the original base",
+    "元のベースモデルを選択"
+  ],
+  "尚無已通過掃描的相容底模。": [
+    "尚无已通过扫描的兼容底模。",
+    "No compatible base model has passed scanning yet.",
+    "検査済みの対応ベースモデルはまだありません。"
+  ]
+}
