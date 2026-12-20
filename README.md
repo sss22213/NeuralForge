@@ -6,11 +6,24 @@ NeuralForge 是自架的 AI 模型託管平台。你可以直接索引本機或 
 
 **只想管理模型？** 完成快速啟動即可。基本部署不需要 GPU，也不會下載範例模型。若已有模型目錄，直接建立索引即可保留原檔位置。
 
-[快速啟動](#快速啟動) · [功能與操作](#功能與操作) · [訓練與生成](#訓練與生成) · [選用服務](#選用服務) · [相依套件](#相依套件) · [維運與除錯](#維運與除錯) · [開發與測試](#開發與測試)
+[依賴從哪裡取得](#依賴從哪裡取得) · [快速啟動](#快速啟動) · [功能與操作](#功能與操作) · [訓練與生成](#訓練與生成) · [選用服務](#選用服務) · [相依套件](#相依套件) · [維運與除錯](#維運與除錯) · [開發與測試](#開發與測試)
+
+## 依賴從哪裡取得
+
+| 要使用的功能 | 取得位置 | 安裝方式 |
+| --- | --- | --- |
+| 模型託管、探索與掃描 · 8090 | [sss22213/NeuralForge](https://github.com/sss22213/NeuralForge) | 主機安裝 [Git](https://git-scm.com/install/linux)、[Docker Engine](https://docs.docker.com/engine/install/) 和 [Compose 外掛](https://docs.docker.com/compose/install/linux/)，再依下方步驟啟動 |
+| 模型處理、合併、評測與轉換 · 8000 | [sss22213/Heretic-WebUI](https://github.com/sss22213/Heretic-WebUI) · [中文安裝說明](https://github.com/sss22213/Heretic-WebUI/blob/master/README.zh-TW.md) | 獨立部署該專案的 `webui` 服務，共用 `outputs/` |
+| LoRA 微調、生成及組建資料 · 6003 | [sss22213/llm_lora_train_webui_unsloth](https://github.com/sss22213/llm_lora_train_webui_unsloth) · [中文安裝說明](https://github.com/sss22213/llm_lora_train_webui_unsloth/blob/main/README_TW.md) | 這是本文件所稱的 **LoRA Forge**。獨立部署其 `webui` 服務，共用 `work/` |
+| 推論與模型標籤管理 · 11434 | [ollama/ollama](https://github.com/ollama/ollama) · [Linux 版](https://ollama.com/download/linux) · [Docker 版](https://docs.ollama.com/docker) | 可沿用已部署的 Ollama。需要模型時從 [Ollama 模型庫](https://ollama.com/library) 選取標籤 |
+| 網站容器與掃描器 | Docker Hub 的 [Node](https://hub.docker.com/_/node)、[Python](https://hub.docker.com/_/python)、[ClamAV](https://hub.docker.com/r/clamav/clamav) | Docker 建置或啟動時自動下載。預設 PostgreSQL 由 [pgserver](https://pypi.org/project/pgserver/) 提供 |
+| 網站程式庫 | [PyPI](https://pypi.org/) 和 [npm](https://docs.npmjs.com/cli/v11/commands/npm-ci/) | 由建置流程安裝。[相依套件表](#相依套件)提供各版本的下載位置 |
+
+**要派送 GPU 任務，請先備妥 8000、6003 和 11434 三個服務。** NeuralForge 的 Compose 只連接這些服務，詳見[同機安裝步驟](#同機安裝步驟)。[sss22213/huggingface2ollama](https://github.com/sss22213/huggingface2ollama) 是獨立的模型匯入工具，NeuralForge 不依賴它。
 
 ## 快速啟動
 
-在 Linux 主機準備 Docker Engine 與 Docker Compose v2。以下指令用 Git 下載程式、Bash 執行啟動腳本、curl 檢查網站。使用 Compose 時，主機無須另外安裝 Python、Node.js、PostgreSQL 或 ClamAV。
+在 Linux 主機準備 Docker Engine 與 Docker Compose v2。以下指令用 Git 下載程式、[Bash](https://www.gnu.org/software/bash/) 執行啟動腳本、[curl](https://curl.se/download.html) 檢查網站。使用 Compose 時，主機無須另外安裝 Python、Node.js、PostgreSQL 或 ClamAV。
 
 ### 1. 下載並建立本機設定
 
@@ -122,11 +135,70 @@ curl -fsS http://127.0.0.1:8090/api/health
 
 ## 選用服務
 
-在本機 `.env` 中編輯同一個 `COMPOSE_FILE`，僅加入需要的附加檔。下例只啟用 GPU 串接。若還需要區網或 NAS，分別在末尾加上 `:compose.lan.yaml` 或 `:compose.nas.yaml`。填妥對應變數後執行 `docker compose config --quiet` 和 `./start.sh`。
+需要區網或 NAS 時，可在 `.env` 中現有的 `COMPOSE_FILE` 末尾附加 `:compose.lan.yaml` 或 `:compose.nas.yaml`。只用模型託管功能可跳過以下 GPU 設定。
+
+### 同機安裝步驟
+
+以下指令假設三個專案放在同一台 Linux 主機的相鄰目錄。從快速啟動建立的 `model_webui/` 執行，使用 Bash。已有服務時請沿用原始目錄，直接跳到第 4 步修改路徑。
+
+**1. 準備 GPU 與 Ollama。** 一起部署兩個原生 WebUI 時，依 LoRA Forge 的要求使用 Docker Engine 28 以上、[NVIDIA 驅動程式](https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/index.html) 及 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) 1.19 以上。依 [CDI 指南](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html) 確認 `nvidia-ctk cdi list` 包含 `nvidia.com/gpu=all`，並確認 `nvidia-smi` 可用。
+
+依 [Ollama 官方 Docker 安裝說明](https://docs.ollama.com/docker) 或 [Linux 安裝說明](https://docs.ollama.com/linux) 啟動一個 Ollama。三個容器都必須能連到它。若 Ollama 只監聽主機的 `127.0.0.1`，容器無法透過 `host.docker.internal` 存取，請依[監聽位址說明](https://docs.ollama.com/faq#how-can-i-expose-ollama-on-my-network) 設定容器可達的位址。將原生服務限制在可信網路內，避免直接對外公開。
+
+**2. 取得兩個原生 WebUI 並建立共享目錄。** [Heretic 的 Dockerfile](https://github.com/sss22213/Heretic-WebUI/blob/master/Dockerfile) 會安裝專案內附的 Heretic 及轉換工具。[LoRA Forge 的 Dockerfile](https://github.com/sss22213/llm_lora_train_webui_unsloth/blob/main/Dockerfile) 使用 [Unsloth 映像](https://hub.docker.com/r/unsloth/unsloth)。這些執行環境由各自的容器管理。
+
+```bash
+git clone https://github.com/sss22213/Heretic-WebUI.git ../heretic
+git clone https://github.com/sss22213/llm_lora_train_webui_unsloth.git ../lora-forge
+mkdir -p ../heretic/outputs ../lora-forge/work/{models,datasets,outputs}
+( cd ../heretic && cp -n .env.example .env && chmod 600 .env )
+( cd ../lora-forge && cp -n .env.example .env && chmod 600 .env )
+```
+
+**3. 啟動兩個 API。** 每個專案使用自己的 `.env`。請先檢查 [Heretic Compose](https://github.com/sss22213/Heretic-WebUI/blob/master/docker-compose.yml) 與 [LoRA Forge Compose](https://github.com/sss22213/llm_lora_train_webui_unsloth/blob/main/docker-compose.yml) 的連接埠、掛載權限及所需憑證。以下只啟動兩個 `webui`，不需要額外啟動 JupyterLab。
+
+```bash
+( cd ../heretic && docker compose up -d --build webui )
+( cd ../lora-forge && docker compose up -d --build webui )
+```
+
+**4. 設定 NeuralForge。** 在 `model_webui/.env` 中新增或更新以下項目。保留既有的 LAN 或 NAS 附加檔與其他設定。`HERETIC_ROOT` 指向包含 `outputs/` 的專案根目錄，`FORGE_WORK` 則指向 `work/` 本身。若已有安裝，請換成實際路徑。
 
 ```dotenv
 COMPOSE_FILE=compose.yaml:compose.gpu.yaml
 GPU_ENABLED=1
+HERETIC_ROOT=../heretic
+FORGE_WORK=../lora-forge/work
+HERETIC_URL=http://host.docker.internal:8000
+FORGE_URL=http://host.docker.internal:6003
+OLLAMA_URL=http://host.docker.internal:11434
+OLLAMA_CONTAINER_URL=http://host.docker.internal:11434
+```
+
+**5. 從網站容器測試連線。** 三行都出現 `OK` 表示容器能取得預期的健康資訊。這個測試不會下載模型或提交訓練任務，也不會驗證共享目錄的寫入權限。
+
+```bash
+docker compose config --quiet
+./start.sh
+docker compose exec -T --user neuralforge web python - <<'PYTHON'
+import os
+import httpx
+
+for key, path, flag in [
+    ("HERETIC_URL", "/api/health", "heretic_available"),
+    ("FORGE_URL", "/api/health", "runner_available"),
+    ("OLLAMA_URL", "/api/ps", "models"),
+]:
+    try:
+        r = httpx.get(os.environ[key].rstrip("/") + path, timeout=5, trust_env=False)
+        r.raise_for_status()
+        data = r.json()
+        ok = (isinstance(data.get(flag), list) if flag == "models"
+              else data.get("status") == "ok" and data.get(flag) is True)
+        print(key, "OK" if ok else "NOT READY")
+    except (httpx.HTTPError, ValueError, AttributeError) as exc:
+        print(key, type(exc).__name__)
+PYTHON
 ```
 
 ### GPU 與推論服務
@@ -144,55 +216,55 @@ GPU_ENABLED=1
 **派工條件**。GPU 佇列在派工前會檢查三個服務。即使只要微調，其他服務無法連線或仍忙碌時也可能等待。`GPU_CHECK=1` 會在容器可執行 `nvidia-smi` 時額外檢查 GPU 程序。背景工作需要 `HUB_WORKER=1`。
 
 - **Ollama 管理**。管理員可依標籤、架構或量化搜尋，查看已載入模型與顯示記憶體用量，下載、複製、載入、釋放或刪除標籤。下載至 Ollama 不會自動在探索頁公開。平台保留 `mh-` 前綴供站內模型使用。
-- **OpenAI 相容生成**。管理員可設定 6003 容器能連到的 `FORGE_OPENAI_URL`，以及選用的 `FORGE_OPENAI_API_KEY`。只有管理員能選用此後端。送出前請確認資料可傳給該服務。
-- **Hugging Face**。網站索引受限模型庫時使用 `HF_TOKEN`。訓練資料集的存取授權由對應訓練服務管理。
+- **OpenAI 相容生成**。可使用既有端點或自行部署 [vLLM](https://docs.vllm.ai/en/stable/serving/openai_compatible_server/)。管理員可設定 6003 容器能連到的 `FORGE_OPENAI_URL`，以及選用的 `FORGE_OPENAI_API_KEY`。只有管理員能選用此後端。送出前請確認資料可傳給該服務。
+- **Hugging Face**。從[模型庫](https://huggingface.co/models)或[資料集目錄](https://huggingface.co/datasets)取得 ID。受限模型需先取得授權，再從[權杖設定](https://huggingface.co/settings/tokens)建立唯讀權杖，填入網站的 `HF_TOKEN`。訓練資料集的授權由各訓練服務管理。
 
 ### 區網與 NAS
 
 - [區網附加檔](compose.lan.yaml) 會保留本機入口，並在 `LAN_IP` 指定的主機位址額外開放 `PORT`。跨網路使用時請配置 HTTPS 反向代理，再設 `HTTPS_ONLY=1` 讓登入 Cookie 只經 HTTPS 傳送。請限制外部引擎與共享目錄的直接存取。
-- [NAS 附加檔](compose.nas.yaml) 需要主機先掛載 SMB 或 NFS。`NAS_ROOT` 是掛載後的專用絕對路徑，`NAS_SOURCE` 填入 `findmnt --nofsroot -T /掛載目錄 -no SOURCE` 的結果，`NAS_MARKER` 則要與該目錄的 `.hub-id` 內容一致。建立 `sources/` 子目錄即可作為索引來源。驗證失敗時，網站不會把指定給 NAS 的上傳改存本機。
+- [NAS 附加檔](compose.nas.yaml) 需要主機先掛載 [SMB](https://ubuntu.com/server/docs/how-to/samba/mount-cifs-shares-permanently/) 或 [NFS](https://ubuntu.com/server/docs/how-to/networking/install-nfs/)。`NAS_ROOT` 是掛載後的專用絕對路徑，`NAS_SOURCE` 填入 `findmnt --nofsroot -T /掛載目錄 -no SOURCE` 的結果，`NAS_MARKER` 則要與該目錄的 `.hub-id` 內容一致。建立 `sources/` 子目錄即可作為索引來源。驗證失敗時，網站不會把指定給 NAS 的上傳改存本機。
 
 ## 相依套件
 
 ### Python 後端
 
-[requirements.txt](requirements.txt) 固定以下 16 個直接依賴的版本。Docker 建置會安裝整份清單並執行 `pip check`。其中 pytest 與 Ruff 供測試及開發使用。
+[requirements.txt](requirements.txt) 固定以下 16 個直接依賴的版本。Docker 建置會安裝整份清單並執行 `pip check`。點選套件名稱可前往該版本的 PyPI 頁面查看安裝指令和發布檔案。pytest 與 Ruff 供測試及開發使用。
 
 | 套件 | 版本 | 用途 | 在 NeuralForge 中負責的工作 |
 | --- | --- | --- | --- |
-| `fastapi` | `0.168.3` | 網站 API | 提供帳號、模型、檔案、任務與管理介面，並提供前端靜態檔案 |
-| `uvicorn` | `0.58.0` | 伺服器 | 在容器的 8090 埠執行 ASGI 應用程式 `hub.main:app` |
-| `pydantic` | `2.14.4` | 輸入驗證 | 驗證模型卡、檔案清單、任務參數，並產生進階表單所用的欄位結構 |
-| `argon2-cffi` | `25.1.0` | 帳號 | 建立與比對一般使用者及管理員的密碼雜湊 |
-| `python-dotenv` | `1.2.4` | 設定 | 直接執行 Python 時從專案根目錄讀取 `.env`。Compose 部署由容器環境提供設定 |
-| `httpx` | `0.29.0` | 服務通訊 | 查詢服務狀態、讀取 Hugging Face 檔案、派送任務與串流 Ollama 回應 |
-| `pgserver` | `0.1.4` | 本機資料庫 | 未設定 `DATABASE_URL` 時啟動本機 PostgreSQL，資料位於 `var/pg/` |
-| `psycopg` | `3.3.10` | 資料庫驅動 | 執行 SQL、交易、JSONB 讀寫及快照的 COPY 作業 |
-| `psycopg-binary` | `3.3.10` | 原生元件 | 提供與 psycopg 同版的預編譯 PostgreSQL 用戶端元件 |
-| `psycopg-pool` | `3.3.4` | 連線池 | 讓 API 與背景工作重複使用資料庫連線 |
-| `safetensors` | `0.8.0` | 模型解析 | 讀取張量名稱、型別與形狀，統計參數數量 |
-| `gguf` | `0.19.0` | 模型解析 | 讀取 GGUF 張量及量化型別，檢查檔案結構 |
-| `numpy` | `2.5.5` | 陣列處理 | 支援權重讀取器的陣列操作，以及測試用的小型張量 |
-| `stream-zip` | `0.0.84` | 下載 | 將版本內檔案串流打包成 ZIP64，省去預先建立完整壓縮檔的空間 |
-| `pytest` | `9.2.0` | 測試 | 在隔離的 PostgreSQL 上執行 API、權限、索引、儲存與任務測試 |
-| `ruff` | `0.17.8` | 開發 | 檢查 Python 程式碼與格式，協助找出未定義或未使用的名稱 |
+| [`fastapi`](https://pypi.org/project/fastapi/0.168.3/) | `0.168.3` | 網站 API | 提供帳號、模型、檔案、任務與管理介面，並提供前端靜態檔案 |
+| [`uvicorn`](https://pypi.org/project/uvicorn/0.58.0/) | `0.58.0` | 伺服器 | 在容器的 8090 埠執行 ASGI 應用程式 `hub.main:app` |
+| [`pydantic`](https://pypi.org/project/pydantic/2.14.4/) | `2.14.4` | 輸入驗證 | 驗證模型卡、檔案清單、任務參數，並產生進階表單所用的欄位結構 |
+| [`argon2-cffi`](https://pypi.org/project/argon2-cffi/25.1.0/) | `25.1.0` | 帳號 | 建立與比對一般使用者及管理員的密碼雜湊 |
+| [`python-dotenv`](https://pypi.org/project/python-dotenv/1.2.4/) | `1.2.4` | 設定 | 直接執行 Python 時從專案根目錄讀取 `.env`。Compose 部署由容器環境提供設定 |
+| [`httpx`](https://pypi.org/project/httpx/0.29.0/) | `0.29.0` | 服務通訊 | 查詢服務狀態、讀取 Hugging Face 檔案、派送任務與串流 Ollama 回應 |
+| [`pgserver`](https://pypi.org/project/pgserver/0.1.4/) | `0.1.4` | 本機資料庫 | 未設定 `DATABASE_URL` 時啟動本機 PostgreSQL，資料位於 `var/pg/` |
+| [`psycopg`](https://pypi.org/project/psycopg/3.3.10/) | `3.3.10` | 資料庫驅動 | 執行 SQL、交易、JSONB 讀寫及快照的 COPY 作業 |
+| [`psycopg-binary`](https://pypi.org/project/psycopg-binary/3.3.10/) | `3.3.10` | 原生元件 | 提供與 psycopg 同版的預編譯 PostgreSQL 用戶端元件 |
+| [`psycopg-pool`](https://pypi.org/project/psycopg-pool/3.3.4/) | `3.3.4` | 連線池 | 讓 API 與背景工作重複使用資料庫連線 |
+| [`safetensors`](https://pypi.org/project/safetensors/0.8.0/) | `0.8.0` | 模型解析 | 讀取張量名稱、型別與形狀，統計參數數量 |
+| [`gguf`](https://pypi.org/project/gguf/0.19.0/) | `0.19.0` | 模型解析 | 讀取 GGUF 張量及量化型別，檢查檔案結構 |
+| [`numpy`](https://pypi.org/project/numpy/2.5.5/) | `2.5.5` | 陣列處理 | 支援權重讀取器的陣列操作，以及測試用的小型張量 |
+| [`stream-zip`](https://pypi.org/project/stream-zip/0.0.84/) | `0.0.84` | 下載 | 將版本內檔案串流打包成 ZIP64，省去預先建立完整壓縮檔的空間 |
+| [`pytest`](https://pypi.org/project/pytest/9.2.0/) | `9.2.0` | 測試 | 在隔離的 PostgreSQL 上執行 API、權限、索引、儲存與任務測試 |
+| [`ruff`](https://pypi.org/project/ruff/0.17.8/) | `0.17.8` | 開發 | 檢查 Python 程式碼與格式，協助找出未定義或未使用的名稱 |
 
 ### 前端與工具
 
-[package.json](ui/package.json) 宣告 6 個前端依賴及 4 個開發依賴。下表列出 [package-lock.json](ui/package-lock.json) 中 `npm ci` 實際安裝的版本。正式網站只提供建置後的靜態檔案，不需執行 Node.js 伺服器。
+[package.json](ui/package.json) 宣告 6 個前端依賴及 4 個開發依賴。點選套件名稱可查看原始碼，點選版本可直接下載 [package-lock.json](ui/package-lock.json) 鎖定的 npm 壓縮檔。一般安裝只需執行 `npm --prefix ui ci`。正式網站只提供建置後的靜態檔案，不需執行 Node.js 伺服器。
 
-| 套件 | 版本 | 用途 | 在 NeuralForge 中負責的工作 |
+| 套件原始碼 | 下載（.tgz） | 用途 | 在 NeuralForge 中負責的工作 |
 | --- | --- | --- | --- |
-| `vue` | `3.5.48` | 介面 | 驅動模型清單、任務表單、對話框與即時狀態更新 |
-| `lucide-vue-next` | `0.562.0` | 圖示 | 提供導覽、檔案操作、掃描和任務狀態圖示 |
-| `@fontsource-variable/inter` | `5.3.2` | 字型 | 將 Inter 可變字型打包至前端，瀏覽器從本站載入 |
-| `marked` | `15.0.12` | 模型卡 | 將模型說明的 Markdown 轉為 HTML |
-| `dompurify` | `3.5.1` | 模型卡 | 在顯示前清理 marked 產生的 HTML |
-| `@noble/hashes` | `2.5.1` | 上傳校驗 | 瀏覽器無法使用 Web Crypto 時，提供分段 SHA-256 計算 |
-| `vite` | `7.3.8` | 建置 | 打包正式版靜態資源，開發時將 `/api` 代理到本機 8090 |
-| `@vitejs/plugin-vue` | `6.1.2` | 建置 | 讓 Vite 編譯 Vue 單檔元件與範本 |
-| `prettier` | `3.10.3` | 開發 | 統一前端原始碼排版 |
-| `playwright-core` | `1.60.0` | 測試 | 以 Chromium 測試登入視窗、語言、主題、手機畫面及逾時復原。瀏覽器需另裝 |
+| [`vue`](https://github.com/vuejs/core) | [`3.5.48`](https://registry.npmjs.org/vue/-/vue-3.5.48.tgz) | 介面 | 驅動模型清單、任務表單、對話框與即時狀態更新 |
+| [`lucide-vue-next`](https://github.com/lucide-icons/lucide) | [`0.562.0`](https://registry.npmjs.org/lucide-vue-next/-/lucide-vue-next-0.562.0.tgz) | 圖示 | 提供導覽、檔案操作、掃描和任務狀態圖示 |
+| [`@fontsource-variable/inter`](https://github.com/fontsource/font-files) | [`5.3.2`](https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.2.tgz) | 字型 | 將 Inter 可變字型打包至前端，瀏覽器從本站載入 |
+| [`marked`](https://github.com/markedjs/marked) | [`15.0.12`](https://registry.npmjs.org/marked/-/marked-15.0.12.tgz) | 模型卡 | 將模型說明的 Markdown 轉為 HTML |
+| [`dompurify`](https://github.com/cure53/DOMPurify) | [`3.5.1`](https://registry.npmjs.org/dompurify/-/dompurify-3.5.1.tgz) | 模型卡 | 在顯示前清理 marked 產生的 HTML |
+| [`@noble/hashes`](https://github.com/paulmillr/noble-hashes) | [`2.5.1`](https://registry.npmjs.org/@noble/hashes/-/hashes-2.5.1.tgz) | 上傳校驗 | 瀏覽器無法使用 Web Crypto 時，提供分段 SHA-256 計算 |
+| [`vite`](https://github.com/vitejs/vite) | [`7.3.8`](https://registry.npmjs.org/vite/-/vite-7.3.8.tgz) | 建置 | 打包正式版靜態資源，開發時將 `/api` 代理到本機 8090 |
+| [`@vitejs/plugin-vue`](https://github.com/vitejs/vite-plugin-vue) | [`6.1.2`](https://registry.npmjs.org/@vitejs/plugin-vue/-/plugin-vue-6.1.2.tgz) | 建置 | 讓 Vite 編譯 Vue 單檔元件與範本 |
+| [`prettier`](https://github.com/prettier/prettier) | [`3.10.3`](https://registry.npmjs.org/prettier/-/prettier-3.10.3.tgz) | 開發 | 統一前端原始碼排版 |
+| [`playwright-core`](https://github.com/microsoft/playwright) | [`1.60.0`](https://registry.npmjs.org/playwright-core/-/playwright-core-1.60.0.tgz) | 測試 | 以 Chromium 測試登入視窗、語言、主題、手機畫面及逾時復原。瀏覽器需另裝 |
 
 ## 維運與除錯
 
@@ -200,7 +272,7 @@ GPU_ENABLED=1
 
 | 位置或設定 | 用途與容量規劃 |
 | --- | --- |
-| `var/pg/`、`DATABASE_URL` | 預設由 pgserver 管理本機 PostgreSQL。若指定外部 PostgreSQL，網站會改用該連線。主機和容器不可同時啟動同一份資料目錄 |
+| `var/pg/`、`DATABASE_URL` | 預設由 pgserver 管理本機 PostgreSQL。若指定[外部 PostgreSQL](https://www.postgresql.org/download/linux/)，網站會改用該連線。主機和容器不可同時啟動同一份資料目錄 |
 | `var/objects/`、`var/uploads/`、`var/datasets/` | 保存本機託管版本、自訂本機上傳位置及私人資料集。`HUB_MAX_GIB=50` 限制單檔大小，總容量另受磁碟空間限制 |
 | `var/cache/`、`CACHE_GIB` | 暫存非本機託管版本，預設快取上限 128 GiB。另預留上傳分段、模型副本及訓練輸出空間 |
 | `var/sources/`、NAS 與外部工作目錄 | 索引保留來源檔案的位置。請另外備份原始權重及外部引擎的資料 |
@@ -227,7 +299,7 @@ curl -fsS http://127.0.0.1:8090/api/services
 
 ## 開發與測試
 
-從專案根目錄執行。直接開發使用 Python 3.12、Node.js 22 和 npm。前端安裝請使用 `npm ci`，讓依賴與鎖定檔一致。
+從專案根目錄執行。在主機上開發請安裝 [Python 3.12](https://www.python.org/downloads/) 與 [pip](https://pip.pypa.io/en/stable/installation/)、[Node.js 22](https://nodejs.org/en/download)（22.12 以上）和 [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)。前端安裝請使用 `npm ci`，讓依賴與鎖定檔一致。
 
 ```bash
 python3.12 -m venv .venv
@@ -239,7 +311,7 @@ npm --prefix ui ci
 npm --prefix ui run build
 ```
 
-`npm --prefix ui run dev` 可啟動 Vite 開發伺服器。後端測試使用獨立的暫存 PostgreSQL 及模擬服務。瀏覽器測試需先啟動網站，並在開發機安裝相容的 Chromium。
+`npm --prefix ui run dev` 可啟動 Vite 開發伺服器。後端測試使用獨立的暫存 PostgreSQL 及模擬服務。瀏覽器測試需先啟動網站，並在開發機[安裝 Playwright 對應的 Chromium](https://playwright.dev/docs/browsers)。
 
 ```bash
 ./ui/node_modules/.bin/playwright-core install chromium

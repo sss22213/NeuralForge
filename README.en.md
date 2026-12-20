@@ -6,11 +6,24 @@ NeuralForge is a self-hosted AI model hub. Index models on local disks or a NAS,
 
 **Only need model hosting?** Start with the default Compose setup. It runs without a GPU and ships with no sample models. If you already have a model directory, index it in place to avoid copying the weights.
 
-[Quick start](#quick-start) · [Features](#features) · [Training and generation](#training-and-generation) · [Optional services](#optional-services) · [Dependencies](#dependencies) · [Operations and troubleshooting](#operations-and-troubleshooting) · [Development and testing](#development-and-testing)
+[Where to get the dependencies](#where-to-get-the-dependencies) · [Quick start](#quick-start) · [Features](#features) · [Training and generation](#training-and-generation) · [Optional services](#optional-services) · [Dependencies](#dependencies) · [Operations and troubleshooting](#operations-and-troubleshooting) · [Development and testing](#development-and-testing)
+
+## Where to get the dependencies
+
+| Capability | Source | How to install |
+| --- | --- | --- |
+| Hosting, discovery and scanning · 8090 | [sss22213/NeuralForge](https://github.com/sss22213/NeuralForge) | Install [Git](https://git-scm.com/install/linux), [Docker Engine](https://docs.docker.com/engine/install/) and the [Compose plugin](https://docs.docker.com/compose/install/linux/) on the host, then follow the quick start |
+| Model processing, merging, evaluation and conversion · 8000 | [sss22213/Heretic-WebUI](https://github.com/sss22213/Heretic-WebUI) · [Setup guide](https://github.com/sss22213/Heretic-WebUI/blob/master/README.md) | Deploy its `webui` service separately and share `outputs/` |
+| LoRA fine-tuning, data generation and dataset building · 6003 | [sss22213/llm_lora_train_webui_unsloth](https://github.com/sss22213/llm_lora_train_webui_unsloth) · [Setup guide](https://github.com/sss22213/llm_lora_train_webui_unsloth/blob/main/README.md) | This is the **LoRA Forge** service referenced below. Deploy its `webui` service and share `work/` |
+| Inference and tag management · 11434 | [ollama/ollama](https://github.com/ollama/ollama) · [Linux](https://ollama.com/download/linux) · [Docker](https://docs.ollama.com/docker) | Reuse an existing Ollama instance if available. Choose model tags from the [Ollama library](https://ollama.com/library) |
+| Web and scanner images | [Node](https://hub.docker.com/_/node), [Python](https://hub.docker.com/_/python) and [ClamAV](https://hub.docker.com/r/clamav/clamav) on Docker Hub | Docker pulls these during build or startup. [pgserver](https://pypi.org/project/pgserver/) provides the default PostgreSQL server |
+| Application packages | [PyPI](https://pypi.org/) and [npm](https://docs.npmjs.com/cli/v11/commands/npm-ci/) | Installed during the build. The [dependency tables](#dependencies) link to the exact releases |
+
+**GPU dispatch checks all three services on 8000, 6003 and 11434.** NeuralForge's Compose project connects to them. Follow the [single-host setup](#single-host-setup) to install them. [sss22213/huggingface2ollama](https://github.com/sss22213/huggingface2ollama) is a separate import tool and is not required by NeuralForge.
 
 ## Quick start
 
-Use a Linux host with Docker Engine and Docker Compose v2. The commands below use Git to clone the repository, Bash to run the startup script and curl to check the site. Compose provides Python, Node.js, PostgreSQL and ClamAV.
+Use a Linux host with Docker Engine and Docker Compose v2. The commands below use Git to clone the repository, [Bash](https://www.gnu.org/software/bash/) to run the startup script and [curl](https://curl.se/download.html) to check the site. Compose provides Python, Node.js, PostgreSQL and ClamAV.
 
 ### 1. Clone and configure
 
@@ -122,11 +135,70 @@ The **131 fields** count each job separately, including conditional and repeated
 
 ## Optional services
 
-Edit the single `COMPOSE_FILE` line in your local `.env` to include only the overlays you need. This example enables the GPU integration. Append `:compose.lan.yaml` or `:compose.nas.yaml` for LAN or NAS support. After configuring the corresponding variables, run `docker compose config --quiet` and `./start.sh`.
+To enable LAN or NAS access, append `:compose.lan.yaml` or `:compose.nas.yaml` to the existing `COMPOSE_FILE` in `.env`. Skip the GPU steps below for hosting only.
+
+### Single-host setup
+
+These Bash commands assume three sibling project directories on one Linux host. Run them from the `model_webui/` directory created in the quick start. If the engines are already running, keep their existing directories and start at step 4.
+
+**1. Prepare the GPU and Ollama.** For both native WebUIs on one host, follow LoRA Forge's requirements for Docker Engine 28 or newer, an [NVIDIA driver](https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/index.html) and [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) 1.19 or newer. Check that `nvidia-smi` works and `nvidia-ctk cdi list` includes `nvidia.com/gpu=all`. See the [CDI guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html).
+
+Start one Ollama instance using the official [Docker instructions](https://docs.ollama.com/docker) or [Linux instructions](https://docs.ollama.com/linux). All three web containers must reach it. An instance listening only on the host's `127.0.0.1` is unreachable via `host.docker.internal`. Follow the [bind address instructions](https://docs.ollama.com/faq#how-can-i-expose-ollama-on-my-network) to choose an address reachable from the containers. Restrict these services to trusted networks.
+
+**2. Get both native WebUIs and create the shared directories.** The [Heretic Dockerfile](https://github.com/sss22213/Heretic-WebUI/blob/master/Dockerfile) installs the bundled Heretic source and conversion tools. The [LoRA Forge Dockerfile](https://github.com/sss22213/llm_lora_train_webui_unsloth/blob/main/Dockerfile) uses the [Unsloth image](https://hub.docker.com/r/unsloth/unsloth). Each engine manages its own runtime.
+
+```bash
+git clone https://github.com/sss22213/Heretic-WebUI.git ../heretic
+git clone https://github.com/sss22213/llm_lora_train_webui_unsloth.git ../lora-forge
+mkdir -p ../heretic/outputs ../lora-forge/work/{models,datasets,outputs}
+( cd ../heretic && cp -n .env.example .env && chmod 600 .env )
+( cd ../lora-forge && cp -n .env.example .env && chmod 600 .env )
+```
+
+**3. Start the two APIs.** Each project reads its own `.env`. Review ports, mount permissions and any credentials in the [Heretic Compose file](https://github.com/sss22213/Heretic-WebUI/blob/master/docker-compose.yml) and [LoRA Forge Compose file](https://github.com/sss22213/llm_lora_train_webui_unsloth/blob/main/docker-compose.yml). These commands start only the two `webui` services. JupyterLab is optional.
+
+```bash
+( cd ../heretic && docker compose up -d --build webui )
+( cd ../lora-forge && docker compose up -d --build webui )
+```
+
+**4. Configure NeuralForge.** Add or update these entries in `model_webui/.env`, preserving any existing LAN or NAS overlays and other settings. `HERETIC_ROOT` points to the project directory containing `outputs/`, while `FORGE_WORK` points to `work/` itself. Substitute the actual paths for an existing installation.
 
 ```dotenv
 COMPOSE_FILE=compose.yaml:compose.gpu.yaml
 GPU_ENABLED=1
+HERETIC_ROOT=../heretic
+FORGE_WORK=../lora-forge/work
+HERETIC_URL=http://host.docker.internal:8000
+FORGE_URL=http://host.docker.internal:6003
+OLLAMA_URL=http://host.docker.internal:11434
+OLLAMA_CONTAINER_URL=http://host.docker.internal:11434
+```
+
+**5. Test from the web container.** Three `OK` results confirm that the container can read the expected health responses. This check does not download models, submit jobs or test write access to the shared directories.
+
+```bash
+docker compose config --quiet
+./start.sh
+docker compose exec -T --user neuralforge web python - <<'PYTHON'
+import os
+import httpx
+
+for key, path, flag in [
+    ("HERETIC_URL", "/api/health", "heretic_available"),
+    ("FORGE_URL", "/api/health", "runner_available"),
+    ("OLLAMA_URL", "/api/ps", "models"),
+]:
+    try:
+        r = httpx.get(os.environ[key].rstrip("/") + path, timeout=5, trust_env=False)
+        r.raise_for_status()
+        data = r.json()
+        ok = (isinstance(data.get(flag), list) if flag == "models"
+              else data.get("status") == "ok" and data.get(flag) is True)
+        print(key, "OK" if ok else "NOT READY")
+    except (httpx.HTTPError, ValueError, AttributeError) as exc:
+        print(key, type(exc).__name__)
+PYTHON
 ```
 
 ### GPU and inference services
@@ -144,55 +216,55 @@ The default URLs use `http://host.docker.internal` with the corresponding port. 
 **Job scheduling.** The GPU queue checks all three services before dispatch. Even a fine-tuning job can wait when another service is busy or unreachable. With `GPU_CHECK=1`, the worker also checks GPU processes if `nvidia-smi` is available inside the container. Background jobs require `HUB_WORKER=1`.
 
 - **Ollama administration.** Search by tag, architecture or quantization, inspect loaded models and VRAM usage, and pull, copy, load, unload or delete tags. Pulling into Ollama does not publish a model to Explore. The `mh-` prefix is reserved for platform-managed models.
-- **OpenAI-compatible generation.** Configure `FORGE_OPENAI_URL` with an address reachable from the LoRA Forge container and optionally set `FORGE_OPENAI_API_KEY`. Only administrators can select this backend. Confirm that the dataset may be sent to that service.
-- **Hugging Face.** The site uses `HF_TOKEN` to index restricted model repositories. Training services manage their own dataset credentials.
+- **OpenAI-compatible generation.** Use an existing endpoint or deploy [vLLM](https://docs.vllm.ai/en/stable/serving/openai_compatible_server/). Configure `FORGE_OPENAI_URL` with an address reachable from the LoRA Forge container and optionally set `FORGE_OPENAI_API_KEY`. Only administrators can select this backend. Confirm that the dataset may be sent to that service.
+- **Hugging Face.** Find IDs in the [model catalog](https://huggingface.co/models) and [dataset catalog](https://huggingface.co/datasets). For a restricted model, obtain access first, then create a read-only token in [token settings](https://huggingface.co/settings/tokens) and set `HF_TOKEN` on the site. Training services manage their own dataset credentials.
 
 ### LAN and NAS access
 
 - The [LAN overlay](compose.lan.yaml) keeps the loopback binding and also publishes `PORT` on the host address specified by `LAN_IP`. For network access, configure an HTTPS reverse proxy and then set `HTTPS_ONLY=1` to send session cookies over HTTPS only. Restrict direct access to external engines and shared folders.
-- The [NAS overlay](compose.nas.yaml) requires a host-mounted SMB or NFS share. Set `NAS_ROOT` to the absolute path of a dedicated directory, `NAS_SOURCE` to the output of `findmnt --nofsroot -T /mount/path -no SOURCE` and `NAS_MARKER` to the contents of `.hub-id` in that directory. Create a `sources/` subdirectory for indexing. If validation fails, uploads assigned to the NAS will not silently fall back to local storage.
+- The [NAS overlay](compose.nas.yaml) requires a host-mounted [SMB](https://ubuntu.com/server/docs/how-to/samba/mount-cifs-shares-permanently/) or [NFS](https://ubuntu.com/server/docs/how-to/networking/install-nfs/) share. Set `NAS_ROOT` to the absolute path of a dedicated directory, `NAS_SOURCE` to the output of `findmnt --nofsroot -T /mount/path -no SOURCE` and `NAS_MARKER` to the contents of `.hub-id` in that directory. Create a `sources/` subdirectory for indexing. If validation fails, uploads assigned to the NAS will not silently fall back to local storage.
 
 ## Dependencies
 
 ### Python backend
 
-[requirements.txt](requirements.txt) pins these 16 direct dependencies. The Docker build installs the entire file and runs `pip check`. Pytest and Ruff are used for testing and development.
+[requirements.txt](requirements.txt) pins these 16 direct dependencies. The Docker build installs the entire file and runs `pip check`. Select a package name to see its installation command and release files on PyPI. Pytest and Ruff are used for testing and development.
 
 | Package | Version | Area | Role in NeuralForge |
 | --- | --- | --- | --- |
-| `fastapi` | `0.168.3` | Web API | Serves account, model, file, job and admin endpoints and the built frontend |
-| `uvicorn` | `0.58.0` | Server | Runs the ASGI application `hub.main:app` on container port 8090 |
-| `pydantic` | `2.14.4` | Validation | Validates model cards, file lists and jobs and generates schemas for advanced controls |
-| `argon2-cffi` | `25.1.0` | Accounts | Hashes and verifies member and administrator passwords |
-| `python-dotenv` | `1.2.4` | Configuration | Loads the root `.env` for direct Python runs. Compose supplies settings through the container environment |
-| `httpx` | `0.29.0` | HTTP client | Probes services, fetches Hugging Face files, submits jobs and streams Ollama responses |
-| `pgserver` | `0.1.4` | Local database | Starts local PostgreSQL under `var/pg/` when `DATABASE_URL` is unset |
-| `psycopg` | `3.3.10` | Database driver | Handles SQL, transactions, JSONB and COPY operations for snapshots |
-| `psycopg-binary` | `3.3.10` | Native runtime | Provides the prebuilt PostgreSQL client implementation matching psycopg |
-| `psycopg-pool` | `3.3.4` | Connection pool | Reuses database connections across API requests and workers |
-| `safetensors` | `0.8.0` | Model inspection | Reads tensor names, data types and shapes to count parameters |
-| `gguf` | `0.19.0` | Model inspection | Reads GGUF tensors and quantization types and checks file structure |
-| `numpy` | `2.5.5` | Arrays | Supports array operations in model readers and small test tensors |
-| `stream-zip` | `0.0.84` | Downloads | Streams version files as ZIP64 without storing a complete archive first |
-| `pytest` | `9.2.0` | Testing | Runs API, access, indexing, storage and job tests against isolated PostgreSQL |
-| `ruff` | `0.17.8` | Development | Checks and formats Python code, including undefined and unused names |
+| [`fastapi`](https://pypi.org/project/fastapi/0.168.3/) | `0.168.3` | Web API | Serves account, model, file, job and admin endpoints and the built frontend |
+| [`uvicorn`](https://pypi.org/project/uvicorn/0.58.0/) | `0.58.0` | Server | Runs the ASGI application `hub.main:app` on container port 8090 |
+| [`pydantic`](https://pypi.org/project/pydantic/2.14.4/) | `2.14.4` | Validation | Validates model cards, file lists and jobs and generates schemas for advanced controls |
+| [`argon2-cffi`](https://pypi.org/project/argon2-cffi/25.1.0/) | `25.1.0` | Accounts | Hashes and verifies member and administrator passwords |
+| [`python-dotenv`](https://pypi.org/project/python-dotenv/1.2.4/) | `1.2.4` | Configuration | Loads the root `.env` for direct Python runs. Compose supplies settings through the container environment |
+| [`httpx`](https://pypi.org/project/httpx/0.29.0/) | `0.29.0` | HTTP client | Probes services, fetches Hugging Face files, submits jobs and streams Ollama responses |
+| [`pgserver`](https://pypi.org/project/pgserver/0.1.4/) | `0.1.4` | Local database | Starts local PostgreSQL under `var/pg/` when `DATABASE_URL` is unset |
+| [`psycopg`](https://pypi.org/project/psycopg/3.3.10/) | `3.3.10` | Database driver | Handles SQL, transactions, JSONB and COPY operations for snapshots |
+| [`psycopg-binary`](https://pypi.org/project/psycopg-binary/3.3.10/) | `3.3.10` | Native runtime | Provides the prebuilt PostgreSQL client implementation matching psycopg |
+| [`psycopg-pool`](https://pypi.org/project/psycopg-pool/3.3.4/) | `3.3.4` | Connection pool | Reuses database connections across API requests and workers |
+| [`safetensors`](https://pypi.org/project/safetensors/0.8.0/) | `0.8.0` | Model inspection | Reads tensor names, data types and shapes to count parameters |
+| [`gguf`](https://pypi.org/project/gguf/0.19.0/) | `0.19.0` | Model inspection | Reads GGUF tensors and quantization types and checks file structure |
+| [`numpy`](https://pypi.org/project/numpy/2.5.5/) | `2.5.5` | Arrays | Supports array operations in model readers and small test tensors |
+| [`stream-zip`](https://pypi.org/project/stream-zip/0.0.84/) | `0.0.84` | Downloads | Streams version files as ZIP64 without storing a complete archive first |
+| [`pytest`](https://pypi.org/project/pytest/9.2.0/) | `9.2.0` | Testing | Runs API, access, indexing, storage and job tests against isolated PostgreSQL |
+| [`ruff`](https://pypi.org/project/ruff/0.17.8/) | `0.17.8` | Development | Checks and formats Python code, including undefined and unused names |
 
 ### Frontend and tooling
 
-[package.json](ui/package.json) declares six frontend dependencies and four development dependencies. The table shows the exact versions installed by `npm ci` from [package-lock.json](ui/package-lock.json). The production site serves the compiled assets without a Node.js server.
+[package.json](ui/package.json) declares six frontend dependencies and four development dependencies. Select a package name for its source or a version to download the npm archive pinned in [package-lock.json](ui/package-lock.json). For a normal install, run `npm --prefix ui ci` once. The production site serves the compiled assets without a Node.js server.
 
-| Package | Version | Area | Role in NeuralForge |
+| Package source | Download (.tgz) | Area | Role in NeuralForge |
 | --- | --- | --- | --- |
-| `vue` | `3.5.48` | UI | Drives the catalog, job forms, dialogs and reactive status updates |
-| `lucide-vue-next` | `0.562.0` | Icons | Provides navigation, file, scan and job status icons |
-| `@fontsource-variable/inter` | `5.3.2` | Typography | Bundles the Inter variable font so browsers load it from this site |
-| `marked` | `15.0.12` | Model cards | Parses Markdown descriptions into HTML |
-| `dompurify` | `3.5.1` | Model cards | Sanitizes the HTML produced by marked before display |
-| `@noble/hashes` | `2.5.1` | Upload checks | Computes chunk SHA-256 when Web Crypto is unavailable |
-| `vite` | `7.3.8` | Build | Builds production assets and proxies `/api` to local port 8090 during development |
-| `@vitejs/plugin-vue` | `6.1.2` | Build | Compiles Vue single-file components and templates in Vite |
-| `prettier` | `3.10.3` | Development | Formats frontend source files |
-| `playwright-core` | `1.60.0` | Testing | Drives Chromium to test sign-in UI, languages, themes, mobile layout and timeout recovery. Install the browser separately |
+| [`vue`](https://github.com/vuejs/core) | [`3.5.48`](https://registry.npmjs.org/vue/-/vue-3.5.48.tgz) | UI | Drives the catalog, job forms, dialogs and reactive status updates |
+| [`lucide-vue-next`](https://github.com/lucide-icons/lucide) | [`0.562.0`](https://registry.npmjs.org/lucide-vue-next/-/lucide-vue-next-0.562.0.tgz) | Icons | Provides navigation, file, scan and job status icons |
+| [`@fontsource-variable/inter`](https://github.com/fontsource/font-files) | [`5.3.2`](https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.2.tgz) | Typography | Bundles the Inter variable font so browsers load it from this site |
+| [`marked`](https://github.com/markedjs/marked) | [`15.0.12`](https://registry.npmjs.org/marked/-/marked-15.0.12.tgz) | Model cards | Parses Markdown descriptions into HTML |
+| [`dompurify`](https://github.com/cure53/DOMPurify) | [`3.5.1`](https://registry.npmjs.org/dompurify/-/dompurify-3.5.1.tgz) | Model cards | Sanitizes the HTML produced by marked before display |
+| [`@noble/hashes`](https://github.com/paulmillr/noble-hashes) | [`2.5.1`](https://registry.npmjs.org/@noble/hashes/-/hashes-2.5.1.tgz) | Upload checks | Computes chunk SHA-256 when Web Crypto is unavailable |
+| [`vite`](https://github.com/vitejs/vite) | [`7.3.8`](https://registry.npmjs.org/vite/-/vite-7.3.8.tgz) | Build | Builds production assets and proxies `/api` to local port 8090 during development |
+| [`@vitejs/plugin-vue`](https://github.com/vitejs/vite-plugin-vue) | [`6.1.2`](https://registry.npmjs.org/@vitejs/plugin-vue/-/plugin-vue-6.1.2.tgz) | Build | Compiles Vue single-file components and templates in Vite |
+| [`prettier`](https://github.com/prettier/prettier) | [`3.10.3`](https://registry.npmjs.org/prettier/-/prettier-3.10.3.tgz) | Development | Formats frontend source files |
+| [`playwright-core`](https://github.com/microsoft/playwright) | [`1.60.0`](https://registry.npmjs.org/playwright-core/-/playwright-core-1.60.0.tgz) | Testing | Drives Chromium to test sign-in UI, languages, themes, mobile layout and timeout recovery. Install the browser separately |
 
 ## Operations and troubleshooting
 
@@ -200,7 +272,7 @@ The default URLs use `http://host.docker.internal` with the corresponding port. 
 
 | Location or setting | Purpose and capacity planning |
 | --- | --- |
-| `var/pg/`, `DATABASE_URL` | By default pgserver manages local PostgreSQL. Set a connection URL to use an external PostgreSQL server. Never start the same database directory from both the host and a container |
+| `var/pg/`, `DATABASE_URL` | By default pgserver manages local PostgreSQL. Set a connection URL to use an [external PostgreSQL server](https://www.postgresql.org/download/linux/). Never start the same database directory from both the host and a container |
 | `var/objects/`, `var/uploads/`, `var/datasets/` | Local hosted versions, custom local upload locations and private datasets. `HUB_MAX_GIB=50` sets the per-file limit. Available disk space determines total capacity |
 | `var/cache/`, `CACHE_GIB` | Local cache for hosted versions stored elsewhere, with a default limit of 128 GiB. Allow extra space for upload chunks, staged copies and training outputs |
 | `var/sources/`, NAS and external work directories | Indexed files stay at their source. Back up the original weights and external engine data separately |
@@ -227,7 +299,7 @@ curl -fsS http://127.0.0.1:8090/api/services
 
 ## Development and testing
 
-Run these commands at the repository root. Local development uses Python 3.12, Node.js 22 and npm. Use `npm ci` to match the lockfile.
+Run these commands at the repository root. For local development, install [Python 3.12](https://www.python.org/downloads/) with [pip](https://pip.pypa.io/en/stable/installation/), [Node.js 22](https://nodejs.org/en/download) (22.12 or later) and [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm). Use `npm ci` to match the lockfile.
 
 ```bash
 python3.12 -m venv .venv
@@ -239,7 +311,7 @@ npm --prefix ui ci
 npm --prefix ui run build
 ```
 
-Run `npm --prefix ui run dev` for the Vite development server. Backend tests use a temporary PostgreSQL instance and simulated services. For browser tests, start the site and install a matching Chromium build on the development machine.
+Run `npm --prefix ui run dev` for the Vite development server. Backend tests use a temporary PostgreSQL instance and simulated services. For browser tests, start the site and [install the matching Chromium build](https://playwright.dev/docs/browsers) on the development machine.
 
 ```bash
 ./ui/node_modules/.bin/playwright-core install chromium
